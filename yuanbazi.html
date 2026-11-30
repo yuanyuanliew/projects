@@ -69,6 +69,48 @@ p{margin:0}
 .qa summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:var(--gold);transition:transform .25s}
 .qa[open] summary::after{transform:rotate(45deg)}
 .qa p{margin:0 4px 20px;color:var(--text2);line-height:1.8}
+
+/* 易經起卦 */
+.ic{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px);background:linear-gradient(135deg,#F28C28,#C8322A);color:#FFF6E6;text-align:center;box-shadow:0 30px 60px -30px rgba(200,50,42,.6)}
+.ic::before{content:"易";position:absolute;z-index:-1;right:-.08em;bottom:-.28em;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-weight:700;font-size:clamp(220px,40vw,420px);line-height:1;color:#FFF6E6;opacity:.07}
+.ic .eyebrow{color:#FFE2B8}
+.ic h2{color:#FFF6E6}
+.ic .lead{color:rgba(255,246,230,.9);max-width:560px;margin:16px auto 0}
+.ic-q{display:block;width:100%;max-width:420px;margin:24px auto 0;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,246,230,.45);background:rgba(255,246,230,.12);color:#FFF6E6;font:inherit;font-size:16px;text-align:center;outline:none}
+.ic-q::placeholder{color:rgba(255,246,230,.7)}
+.ic-q:focus{border-color:#FFF6E6;background:rgba(255,246,230,.18)}
+.coins{display:flex;gap:16px;justify-content:center;margin:30px 0 6px;perspective:600px}
+.coin{position:relative;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFEDB8,#E6A93E 58%,#B6701A);box-shadow:inset 0 0 0 3px rgba(122,59,6,.35),inset 0 0 0 9px rgba(255,237,184,.25),0 8px 16px rgba(90,20,0,.35);color:#7A3B06;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1}
+.coin::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;background:#D65A2B;box-shadow:inset 0 0 0 2px rgba(122,59,6,.45)}
+.coin span{position:absolute;left:0;right:0}
+.coin span:first-child{top:9px}.coin span:last-child{bottom:9px}
+.coin.spin{animation:coinflip .65s ease-out}
+@keyframes coinflip{0%{transform:rotateY(0) translateY(0)}45%{transform:rotateY(900deg) translateY(-34px)}100%{transform:rotateY(1800deg) translateY(0)}}
+.ic-last{min-height:22px;font-size:14px;color:#FFE2B8}
+.gua{display:flex;flex-direction:column-reverse;gap:10px;align-items:center;margin:18px auto 22px}
+.yao{display:grid;grid-template-columns:44px 168px 24px;align-items:center;gap:10px;font-size:13px;color:#FFE2B8}
+.yao .bar{display:flex;justify-content:space-between;height:14px}
+.yao .bar i{display:block;height:100%;border-radius:3px;background:#FFF6E6;flex:1}
+.yao.yin .bar i{flex:0 0 44%}
+.yao.empty .bar i{background:transparent;border:1px dashed rgba(255,246,230,.45)}
+.yao .mk{font-size:15px;color:#FFF6E6}
+.yao .nm{text-align:right}
+.ic-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border:0;border-radius:999px;background:#FFF6E6;color:#B8371F;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 20px -8px rgba(90,20,0,.5);transition:transform .15s}
+.ic-btn:hover{transform:translateY(-2px)}
+.ic-btn:disabled{opacity:.6;cursor:default;transform:none}
+.ic-link{display:inline-block;margin-top:14px;background:none;border:0;color:#FFE2B8;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.ic-res{max-width:620px;margin:6px auto 0;padding:clamp(20px,4vw,32px);border-radius:22px;background:rgba(255,246,230,.12);border:1px solid rgba(255,246,230,.3);text-align:left}
+.ic [hidden]{display:none!important}
+.ic-no{font-size:14px;color:#FFE2B8;letter-spacing:.1em}
+.ic-name{margin:6px 0 4px;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:clamp(30px,6vw,40px);font-weight:700;color:#FFF6E6}
+.ic-tri{font-size:14px;color:#FFE2B8}
+.ic-ci{margin:16px 0 10px;font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:clamp(18px,3vw,21px);line-height:1.7}
+.ic-gist{display:inline-block;padding:4px 12px;border-radius:999px;background:#FFF6E6;color:#B8371F;font-size:14px;font-weight:700}
+.ic-bian{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,246,230,.4);font-size:15px;line-height:1.8}
+.ic-bian b{font-family:'LXGW WenKai TC','Noto Serif TC',serif;font-size:18px}
+.ic-cta{margin-top:22px;text-align:center}
+.ic-note{margin:14px 0 0;font-size:13px;color:rgba(255,246,230,.75);text-align:center}
+@media (max-width:420px){.yao{grid-template-columns:40px 140px 20px}.coin{width:56px;height:56px}}
 /* header */
 header{position:sticky;top:0;z-index:50;background:var(--bar);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
@@ -87,7 +129,7 @@ nav.links a:hover{color:var(--gold)}
 header.open .burger i{background:transparent}
 header.open .burger i::before{transform:translateY(5px) rotate(45deg)}
 header.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
-@media (max-width:1120px){
+@media (max-width:1240px){
   .burger{display:inline-flex}
   nav.links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18)}
   header.open nav.links{display:flex}
@@ -95,7 +137,7 @@ header.open .burger i::after{transform:translateY(-5px) rotate(-45deg)}
   nav.links a:last-child{border-bottom:0}
 }
 .chip{white-space:nowrap}
-@media (max-width:1120px){.chip .lbl{display:none}.chip{width:38px;padding:0;justify-content:center}.ctrls{gap:6px}}
+@media (max-width:1240px){.chip .lbl{display:none}.chip{width:38px;padding:0;justify-content:center}.ctrls{gap:6px}}
 
 /* music bars animation */
 #musicBtn .ic-on,#musicBtn.playing .ic-off{display:none}
@@ -217,6 +259,7 @@ footer{border-top:1px solid var(--line)}
     <a href="#first">初次諮詢</a>
     <a href="#yearly">每年流年</a>
     <a href="#steps">預約流程</a>
+    <a href="#iching">易經起卦</a>
     <a href="#faq">常見問題</a>
     <a href="#contact">聯絡元元</a>
   </nav>
@@ -461,6 +504,23 @@ footer{border-top:1px solid var(--line)}
   </div>
 </section>
 
+<section id="iching" class="wrap" style="padding-bottom:clamp(64px,9vw,96px)">
+  <div class="ic">
+    <div class="eyebrow">易經 ・ 金錢卦</div>
+    <h2 style="margin-top:14px">誠心一問，擲卦求指引</h2>
+    <p class="lead">心中默念一件想問的事（感情、事業、財運都可以），連擲六次銅錢，由下而上成卦。</p>
+    <input class="ic-q" id="icQ" type="text" maxlength="40" placeholder="想問的事（選填，只留在你的手機）">
+    <div class="coins" aria-hidden="true"><div class="coin"></div><div class="coin"></div><div class="coin"></div></div>
+    <div data-noconv>
+      <div class="ic-last" id="icLast" aria-live="polite"></div>
+      <div class="gua" id="icGua"></div>
+      <button class="ic-btn" id="icToss" type="button"></button>
+      <div><button class="ic-link" id="icReset" type="button" hidden></button></div>
+      <div class="ic-res" id="icRes" hidden></div>
+    </div>
+  </div>
+</section>
+
 <section id="steps" class="band">
 <div class="wrap sec">
   <h2 style="margin-bottom:48px;text-align:center">預約流程</h2>
@@ -591,7 +651,7 @@ else{
 /* ---------- 繁 → 简 (page characters only) ---------- */
 // ponytail: hand map covering this page's text; add pairs here if new copy adds traditional-only characters.
 var T='',S='';
-var extra={'亞':'亚','帳':'账','積':'积','莪':'莪','羅':'罗','擺':'摆','臥':'卧','複':'复','驟':'骤','顏':'颜','際':'际','況':'况','較':'较','幣':'币','夥':'伙','蘭':'兰','灣':'湾','饋':'馈','陸':'陆','師':'师','帶':'带','懼':'惧','溝':'沟','獨':'独','粵':'粤','艱':'艰','製':'制','謹':'谨','並':'并','問':'问','報':'报','當':'当','盡':'尽','訴':'诉','詢':'询','賦':'赋','臺':'台','裡':'里','佈':'布','夠':'够','滿':'满','麗':'丽','長':'长','經':'经','歸':'归','劃':'划','願':'愿','終':'终','驗':'验','誠':'诚','緣':'缘','網':'网','頁':'页','費':'费','收':'收','準':'准','確':'确','於':'于','妳':'妳','貼':'贴','幣':'币','轉':'转','壽':'寿','職':'职','總':'总','種':'种','學':'学','術':'术','議':'议','復':'复','遠':'远','錢':'钱','鬆':'松','聽':'听','導':'导','覽':'览','換':'换','語':'语','電':'电','腦':'脑','機':'机','區':'区','處':'处','難':'难','側':'侧','麼':'么','嗎':'吗','記':'记','論':'论','設':'设','計':'计','團':'团','壓':'压','紹':'绍','級':'级','鄉':'乡','東':'东','車':'车','門':'门','開':'开','間':'间','閱':'阅','關':'关','頭':'头','題':'题','類':'类','願':'愿','顧':'顾','飛':'飞','餘':'余','馬':'马','鳥':'鸟','點':'点','齊':'齐','龍':'龙','龜':'龟','歲':'岁','華':'华','萬':'万','優':'优','會':'会','傳':'传','價':'价','儀':'仪','兒':'儿','內':'内','兩':'两','冊':'册','剛':'刚','創':'创','勞':'劳','勵':'励','協':'协','單':'单','卻':'却','參':'参','叢':'丛','啟':'启','嚴':'严','園':'园','圍':'围','執':'执','堅':'坚','墊':'垫','壞':'坏','夢':'梦','奧':'奥','婦':'妇','寧':'宁','實':'实','寶':'宝','對':'对','將':'将','尋':'寻','導':'导','屆':'届','幾':'几','廣':'广','張':'张','強':'强','彈':'弹','徵':'征','後':'后','從':'从','愛':'爱','態':'态','慶':'庆','憂':'忧','應':'应','戀':'恋','戰':'战','擁':'拥','據':'据','擔':'担','擇':'择','數':'数','斷':'断','時':'时','書':'书','條':'条','極':'极','樂':'乐','標':'标','樹':'树','橫':'横','歡':'欢','氣':'气','決':'决','沒':'没','測':'测','溫':'温','滿':'满','演':'演','漢':'汉','為':'为','無':'无','煩':'烦','燈':'灯','營':'营','爭':'争','獎':'奖','現':'现','產':'产','畫':'画','異':'异','發':'发','盤':'盘','礎':'础','神':'神','祿':'禄','禮':'礼','穩':'稳','節':'节','範':'范','簡':'简','約':'约','紀':'纪','紅':'红','納':'纳','純':'纯','細':'细','組':'组','結':'结','絕':'绝','給':'给','統':'统','維':'维','緒':'绪','線':'线','練':'练','縣':'县','績':'绩','繼':'继','續':'续','罰':'罚','義':'义','習':'习','聖':'圣','聞':'闻','聯':'联','聲':'声','肅':'肃','脅':'胁','腳':'脚','興':'兴','舊':'旧','藝':'艺','藥':'药','虛':'虚','號':'号','衛':'卫','補':'补','裝':'装','見':'见','規':'规','視':'视','親':'亲','覺':'觉','觀':'观','訂':'订','認':'认','討':'讨','訓':'训','許':'许','診':'诊','詞':'词','試':'试','詩':'诗','該':'该','詳':'详','誌':'志','語':'语','說':'说','課':'课','調':'调','談':'谈','請':'请','諮':'咨','講':'讲','謝':'谢','證':'证','識':'识','護':'护','讀':'读','變':'变','讓':'让','貝':'贝','負':'负','責':'责','貨':'货','貴':'贵','買':'买','資':'资','賞':'赏','賣':'卖','質':'质','購':'购','贈':'赠','趕':'赶','趨':'趋','跡':'迹','蹤':'踪','軟':'软','載':'载','輕':'轻','輔':'辅','輩':'辈','輪':'轮','輸':'输','辦':'办','農':'农','這':'这','連':'连','進':'进','運':'运','過':'过','達':'达','違':'违','選':'选','遺':'遗','還':'还','邊':'边','鄰':'邻','醫':'医','釋':'释','針':'针','鈕':'钮','銷':'销','鎮':'镇','長':'长','閉':'闭','開':'开','陽':'阳','陰':'阴','陳':'陈','陸':'陆','隨':'随','險':'险','隱':'隐','雙':'双','雜':'杂','離':'离','雲':'云','靈':'灵','靜':'静','響':'响','項':'项','順':'顺','預':'预','領':'领','頻':'频','顯':'显','風':'风','飲':'饮','館':'馆','驚':'惊','體':'体','鬥':'斗','魚':'鱼','麥':'麦','黃':'黄','階':'阶','鍵':'键','幫':'帮','訊':'讯','擊':'击','碼':'码','掃':'扫','寫':'写','級':'级','輸':'输','來':'来','樣':'样','劃':'划','臉':'脸','歷':'历','環':'环','確':'确','財':'财','場':'场','項':'项','鐘':'钟','務':'务','個':'个','專':'专','屬':'属','層':'层','門':'门','適':'适','圖':'图','戶':'户','動':'动','點':'点','詳':'详','傳':'传','覆':'复','絡':'络','送':'送','搬':'搬','調':'调','國':'国','實':'实','暗':'暗','體':'体','麼':'么','歲':'岁','願':'愿','趣':'趣','與':'与','業':'业','劃':'划','勢':'势','們':'们','擇':'择','啟':'启','進':'进','氣':'气','創':'创','嗎':'吗','貼':'贴','準':'准','佈':'布','夠':'够','錯':'错','優':'优','穫':'获','獲':'获','壬':'壬'};
+var extra={'亂':'乱','備':'备','僅':'仅','兌':'兑','則':'则','剝':'剥','厲':'厉','啞':'哑','喪':'丧','圓':'圆','壯':'壮','廟':'庙','恆':'恒','悅':'悦','慣':'惯','捨':'舍','揚':'扬','損':'损','撥':'拨','擲':'掷','晉':'晋','晝':'昼','棟':'栋','橈':'桡','渙':'涣','漸':'渐','澤':'泽','濟':'济','瀆':'渎','獄':'狱','眾':'众','礙':'碍','緩':'缓','羈':'羁','臨':'临','薈':'荟','薦':'荐','蠱':'蛊','訟':'讼','諸':'诸','謙':'谦','豐':'丰','貞':'贞','賁':'贲','辭':'辞','遜':'逊','銅':'铜','錫':'锡','閡':'阂','韜':'韬','頓':'顿','頤':'颐','顒':'颙','飾':'饰','養':'养','亞':'亚','帳':'账','積':'积','莪':'莪','羅':'罗','擺':'摆','臥':'卧','複':'复','驟':'骤','顏':'颜','際':'际','況':'况','較':'较','幣':'币','夥':'伙','蘭':'兰','灣':'湾','饋':'馈','陸':'陆','師':'师','帶':'带','懼':'惧','溝':'沟','獨':'独','粵':'粤','艱':'艰','製':'制','謹':'谨','並':'并','問':'问','報':'报','當':'当','盡':'尽','訴':'诉','詢':'询','賦':'赋','臺':'台','裡':'里','佈':'布','夠':'够','滿':'满','麗':'丽','長':'长','經':'经','歸':'归','劃':'划','願':'愿','終':'终','驗':'验','誠':'诚','緣':'缘','網':'网','頁':'页','費':'费','收':'收','準':'准','確':'确','於':'于','妳':'妳','貼':'贴','幣':'币','轉':'转','壽':'寿','職':'职','總':'总','種':'种','學':'学','術':'术','議':'议','復':'复','遠':'远','錢':'钱','鬆':'松','聽':'听','導':'导','覽':'览','換':'换','語':'语','電':'电','腦':'脑','機':'机','區':'区','處':'处','難':'难','側':'侧','麼':'么','嗎':'吗','記':'记','論':'论','設':'设','計':'计','團':'团','壓':'压','紹':'绍','級':'级','鄉':'乡','東':'东','車':'车','門':'门','開':'开','間':'间','閱':'阅','關':'关','頭':'头','題':'题','類':'类','願':'愿','顧':'顾','飛':'飞','餘':'余','馬':'马','鳥':'鸟','點':'点','齊':'齐','龍':'龙','龜':'龟','歲':'岁','華':'华','萬':'万','優':'优','會':'会','傳':'传','價':'价','儀':'仪','兒':'儿','內':'内','兩':'两','冊':'册','剛':'刚','創':'创','勞':'劳','勵':'励','協':'协','單':'单','卻':'却','參':'参','叢':'丛','啟':'启','嚴':'严','園':'园','圍':'围','執':'执','堅':'坚','墊':'垫','壞':'坏','夢':'梦','奧':'奥','婦':'妇','寧':'宁','實':'实','寶':'宝','對':'对','將':'将','尋':'寻','導':'导','屆':'届','幾':'几','廣':'广','張':'张','強':'强','彈':'弹','徵':'征','後':'后','從':'从','愛':'爱','態':'态','慶':'庆','憂':'忧','應':'应','戀':'恋','戰':'战','擁':'拥','據':'据','擔':'担','擇':'择','數':'数','斷':'断','時':'时','書':'书','條':'条','極':'极','樂':'乐','標':'标','樹':'树','橫':'横','歡':'欢','氣':'气','決':'决','沒':'没','測':'测','溫':'温','滿':'满','演':'演','漢':'汉','為':'为','無':'无','煩':'烦','燈':'灯','營':'营','爭':'争','獎':'奖','現':'现','產':'产','畫':'画','異':'异','發':'发','盤':'盘','礎':'础','神':'神','祿':'禄','禮':'礼','穩':'稳','節':'节','範':'范','簡':'简','約':'约','紀':'纪','紅':'红','納':'纳','純':'纯','細':'细','組':'组','結':'结','絕':'绝','給':'给','統':'统','維':'维','緒':'绪','線':'线','練':'练','縣':'县','績':'绩','繼':'继','續':'续','罰':'罚','義':'义','習':'习','聖':'圣','聞':'闻','聯':'联','聲':'声','肅':'肃','脅':'胁','腳':'脚','興':'兴','舊':'旧','藝':'艺','藥':'药','虛':'虚','號':'号','衛':'卫','補':'补','裝':'装','見':'见','規':'规','視':'视','親':'亲','覺':'觉','觀':'观','訂':'订','認':'认','討':'讨','訓':'训','許':'许','診':'诊','詞':'词','試':'试','詩':'诗','該':'该','詳':'详','誌':'志','語':'语','說':'说','課':'课','調':'调','談':'谈','請':'请','諮':'咨','講':'讲','謝':'谢','證':'证','識':'识','護':'护','讀':'读','變':'变','讓':'让','貝':'贝','負':'负','責':'责','貨':'货','貴':'贵','買':'买','資':'资','賞':'赏','賣':'卖','質':'质','購':'购','贈':'赠','趕':'赶','趨':'趋','跡':'迹','蹤':'踪','軟':'软','載':'载','輕':'轻','輔':'辅','輩':'辈','輪':'轮','輸':'输','辦':'办','農':'农','這':'这','連':'连','進':'进','運':'运','過':'过','達':'达','違':'违','選':'选','遺':'遗','還':'还','邊':'边','鄰':'邻','醫':'医','釋':'释','針':'针','鈕':'钮','銷':'销','鎮':'镇','長':'长','閉':'闭','開':'开','陽':'阳','陰':'阴','陳':'陈','陸':'陆','隨':'随','險':'险','隱':'隐','雙':'双','雜':'杂','離':'离','雲':'云','靈':'灵','靜':'静','響':'响','項':'项','順':'顺','預':'预','領':'领','頻':'频','顯':'显','風':'风','飲':'饮','館':'馆','驚':'惊','體':'体','鬥':'斗','魚':'鱼','麥':'麦','黃':'黄','階':'阶','鍵':'键','幫':'帮','訊':'讯','擊':'击','碼':'码','掃':'扫','寫':'写','級':'级','輸':'输','來':'来','樣':'样','劃':'划','臉':'脸','歷':'历','環':'环','確':'确','財':'财','場':'场','項':'项','鐘':'钟','務':'务','個':'个','專':'专','屬':'属','層':'层','門':'门','適':'适','圖':'图','戶':'户','動':'动','點':'点','詳':'详','傳':'传','覆':'复','絡':'络','送':'送','搬':'搬','調':'调','國':'国','實':'实','暗':'暗','體':'体','麼':'么','歲':'岁','願':'愿','趣':'趣','與':'与','業':'业','劃':'划','勢':'势','們':'们','擇':'择','啟':'启','進':'进','氣':'气','創':'创','嗎':'吗','貼':'贴','準':'准','佈':'布','夠':'够','錯':'错','優':'优','穫':'获','獲':'获','壬':'壬'};
 var map={};for(var i=0;i<T.length&&i<S.length;i++)map[T[i]]=S[i];for(var k in extra)map[k]=extra[k];
 function t2s(s){var o='';for(var j=0;j<s.length;j++){var c=s[j];o+=map[c]||c}return o}
 
@@ -615,6 +675,7 @@ function applyLang(l){
   var href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(sc?t2s(WA_MSG):WA_MSG);
   [].forEach.call(document.querySelectorAll('.js-wa'),function(a){a.href=href});
   updateLabels();
+  if(window.icRender)icRender();
   store.set('yy-lang',l);
 }
 
@@ -688,6 +749,71 @@ applyTheme(savedTheme);
 applyLang(store.get('yy-lang')||(/^zh-(cn|sg|hans)/i.test(navigator.language||'')?'hans':'hant'));
 // Browsers block autoplay; if the visitor chose music before, resume on their first tap.
 if(store.get('yy-music')==='1'){var once=function(){document.removeEventListener('pointerdown',once);if(!playing)toggleMusic(true)};document.addEventListener('pointerdown',once)}
+/* ---------- 易經金錢卦 ---------- */
+(function(){
+  var NAMES=["乾", "坤", "屯", "蒙", "需", "訟", "師", "比", "小畜", "履", "泰", "否", "同人", "大有", "謙", "豫", "隨", "蠱", "臨", "觀", "噬嗑", "賁", "剝", "復", "无妄", "大畜", "頤", "大過", "坎", "離", "咸", "恒", "遯", "大壯", "晉", "明夷", "家人", "睽", "蹇", "解", "損", "益", "夬", "姤", "萃", "升", "困", "井", "革", "鼎", "震", "艮", "漸", "歸妹", "豐", "旅", "巽", "兌", "渙", "節", "中孚", "小過", "既濟", "未濟"], CI=["元亨。利貞。", "元亨。利牝馬之貞。君子有攸往，先迷後得主。利西南得朋，東北喪朋。安貞，吉。", "元亨，利貞。勿用有攸往，利建侯。", "亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。", "有孚，光亨。貞吉，利涉大川。", "有孚，窒，惕，中吉，終凶。利見大人，不利涉大川。", "貞丈人吉，无咎。", "吉。原筮元永貞，无咎。不寧方來，後夫凶。", "亨。密雲不雨，自我西郊。", "履虎尾，不咥人，亨。", "小往大來，吉亨。", "否之匪人，不利君子貞，大往小來。", "同人于野，亨。利涉大川，利君子貞。", "元亨。", "亨，君子有終。", "利建侯行師。", "元亨。利貞。无咎。", "元亨。利涉大川。先甲三日，後甲三日。", "元亨。利貞。至于八月有凶。", "盥而不薦，有孚顒若。", "亨。利用獄。", "亨。小利有攸往。", "不利有攸往。", "亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。", "元亨。利貞。其匪正有眚，不利有攸往。", "利貞，不家食吉，利涉大川。", "貞吉。觀頤，自求口實。", "棟橈，利有攸往，亨。", "有孚，維心亨。行有尚。", "利貞。亨。畜牝牛，吉。", "亨。利貞。取女吉。", "亨，无咎。利貞，利有攸往。", "亨。小利貞。", "利貞。", "康侯用錫馬蕃庶，晝日三接。", "利艱貞。", "利女貞。", "小事吉。", "利西南，不利東北；利見大人，貞吉。", "利西南，无所往，其來復吉。有攸往，夙吉。", "有孚，元吉。无咎，可貞，利有攸往。曷之用？二簋可用享。", "利有攸往。利涉大川。", "揚于王庭，孚號，有厲，告自邑，不利即戎，利有攸往。", "女壯，勿用取女。", "王假有廟，利見大人，亨。利貞。用大牲吉，利有攸往。", "元亨，用見大人，勿恤，南征吉。", "亨，貞大人吉，无咎，有言不信。", "改邑不改井，无喪无得，往來井井。汔至亦未繘井。羸其瓶，凶。", "已日乃孚，元亨。利貞。悔亡。", "元吉，亨。", "亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。", "艮其背，不獲其身，行其庭，不見其人，无咎。", "女歸吉，利貞。", "征凶，无攸利。", "亨。王假之，勿憂，宜日中。", "小亨，旅貞吉。", "小亨。利有攸往。利見大人。", "亨。利貞。", "亨，王假有廟，利涉大川，利貞。", "亨。苦節不可貞。", "豚魚吉，利涉大川，利貞。", "亨。利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。", "亨小。利貞。初吉終亂。", "亨。小狐汔濟，濡其尾，无攸利。"], GIST=["剛健自強，時機正盛", "柔順包容，厚德載物", "萬事起頭難，宜守待時", "虛心求教，啟蒙開智", "耐心等待，時機將至", "爭執難免，宜和不宜爭", "統眾行事，宜得良師", "親近合作，得人相助", "小有積蓄，蓄勢待發", "謹慎行事，如履虎尾", "天地交泰，諸事亨通", "閉塞不通，守正待變", "志同道合，與人和同", "豐盛收穫，大有所得", "謙虛受益，終得善果", "安樂順利，預作準備", "隨順時勢，擇善而從", "整頓積弊，撥亂反正", "好運降臨，把握當下", "靜觀其變，以身作則", "排除障礙，明斷是非", "文飾修美，重在實質", "運勢剝落，宜靜不宜動", "一陽來復，否極泰來", "真誠無妄，不可妄動", "厚積實力，大有可為", "頤養身心，慎言節食", "負荷過重，非常應變", "重重險阻，誠心可渡", "光明依附，宜依正道", "感應相通，利於感情", "持之以恆，守常久遠", "適時退避，以退為進", "聲勢強盛，切忌躁進", "步步高升，前途光明", "光明受損，韜光養晦", "家和萬事興，各守其位", "意見相左，求同存異", "前路艱難，求援守正", "困難化解，及早行動", "先損後益，捨得之道", "增益得利，積極進取", "果斷決策，剛決去弊", "不期而遇，慎防小人", "群英薈萃，聚眾成事", "循序上升，積小成大", "身處困境，守正待時", "修身養德，源源不絕", "變革求新，順時而變", "鼎新立業，穩重有成", "雷動驚醒，臨危不亂", "適可而止，安守本分", "循序漸進，穩步發展", "時位不當，宜慎所求", "盛大豐盈，盛極防衰", "羈旅在外，謹慎守正", "柔順謙遜，順勢而入", "喜悅和樂，以誠待人", "渙散重聚，化解隔閡", "節制有度，適可而止", "誠信為本，感化人心", "小事可為，大事宜緩", "事已成就，慎防轉亂", "事未完成，仍有希望"];
+  // trigram bits (bottom line = 1) -> [name, nature]
+  var TRI={7:['乾','天'],3:['兌','澤'],5:['離','火'],1:['震','雷'],6:['巽','風'],2:['坎','水'],4:['艮','山'],0:['坤','地']};
+  var ORD=[7,1,2,4,0,6,5,3]; // 乾震坎艮坤巽離兌
+  // King Wen number: rows = lower trigram, cols = upper trigram, both in ORD order
+  var KW=[[1,34,5,26,11,9,14,43],[25,51,3,27,24,42,21,17],[6,40,29,4,7,59,64,47],[33,62,39,52,15,53,56,31],
+          [12,16,8,23,2,20,35,45],[44,32,48,18,46,57,50,28],[13,55,63,22,36,37,30,49],[10,54,60,41,19,61,38,58]];
+  function info(bits){
+    var lo=bits[0]+2*bits[1]+4*bits[2], up=bits[3]+2*bits[4]+4*bits[5];
+    var n=KW[ORD.indexOf(lo)][ORD.indexOf(up)], L1=TRI[lo], U=TRI[up], nm=NAMES[n-1];
+    return {n:n,name:nm,full:lo===up?nm+'為'+U[1]:U[1]+L1[1]+nm,tri:'上卦 '+U[0]+'（'+U[1]+'）・ 下卦 '+L1[0]+'（'+L1[1]+'）',ci:CI[n-1],gist:GIST[n-1]};
+  }
+  var POS=['初','二','三','四','五','上'], KIND={6:'老陰',7:'少陽',8:'少陰',9:'老陽'};
+  function yname(i,v){var y=v%2?'九':'六';return i===0?'初'+y:i===5?'上'+y:y+POS[i]}
+  var lines=[], busy=false, coins=document.querySelectorAll('.coin');
+  var $=function(id){return document.getElementById(id)};
+  function face(el,back){el.innerHTML=back?'':'<span>元</span><span>寶</span>'}
+  [].forEach.call(coins,function(c){face(c,false)});
+  function render(){
+    var g='';
+    for(var i=0;i<6;i++){
+      var v=lines[i];
+      if(v==null){g+='<div class="yao empty"><span class="nm"></span><span class="bar"><i></i></span><span class="mk"></span></div>';continue}
+      var yang=v%2===1;
+      g+='<div class="yao '+(yang?'yang':'yin')+'"><span class="nm">'+L(yname(i,v))+'</span><span class="bar"><i></i>'+(yang?'':'<i></i>')+'</span><span class="mk">'+(v===9?'○':v===6?'×':'')+'</span></div>';
+    }
+    $('icGua').innerHTML=g;
+    $('icQ').placeholder=L('想問的事（選填，只留在你的手機）');
+    var done=lines.length===6;
+    $('icToss').hidden=done;
+    $('icToss').textContent=L('擲銅錢（'+(lines.length+1)+'／6）');
+    $('icReset').hidden=!done;$('icReset').textContent=L('重新起卦');
+    if(lines.length){var v=lines[lines.length-1];$('icLast').textContent=L('第 '+lines.length+' 爻：'+KIND[v]+(v===6||v===9?'（動爻）':''))}
+    else $('icLast').textContent=L('準備好了，就擲第一次');
+    var r=$('icRes');
+    if(!done){r.hidden=true;r.innerHTML='';return}
+    var bits=lines.map(function(v){return v%2}), moving=lines.filter(function(v){return v===6||v===9}).length;
+    var b=info(bits), h='<div class="ic-no">'+L('第 '+b.n+' 卦')+'</div><div class="ic-name">'+L(b.full)+'</div><div class="ic-tri">'+L(b.tri)+'</div>'
+      +'<div class="ic-ci">'+L('卦辭：「'+b.ci+'」')+'</div><span class="ic-gist">'+L(b.gist)+'</span>';
+    var msg='元元妳好，我在網站用易經起卦'+($('icQ').value.trim()?'，問「'+$('icQ').value.trim()+'」':'')+'，得到第'+b.n+'卦 '+b.full;
+    if(moving){
+      var c=info(lines.map(function(v){return v===9?0:v===6?1:v%2}));
+      h+='<div class="ic-bian">'+L('有 '+moving+' 個動爻，變卦為')+' <b>'+L('第 '+c.n+' 卦 '+c.full)+'</b><br>'+L('卦辭：「'+c.ci+'」')+'<br>'+L('提示：'+c.gist)+'</div>';
+      msg+='，變卦第'+c.n+'卦 '+c.full;
+    }
+    msg+='，想請妳幫我詳細解卦。';
+    h+='<div class="ic-cta"><a class="ic-btn" target="_blank" rel="noopener" href="https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(L(msg))+'">'+L('請元元詳細解卦')+'</a></div>'
+      +'<p class="ic-note">'+L('網站起卦僅供參考與自我覺察；重要決定，建議請元元結合你的命盤與實際情況詳細解讀。')+'</p>';
+    r.innerHTML=h;r.hidden=false;
+  }
+  $('icToss').onclick=function(){
+    if(busy||lines.length>=6)return;busy=true;$('icToss').disabled=true;
+    [].forEach.call(coins,function(c){c.classList.remove('spin');void c.offsetWidth;c.classList.add('spin')});
+    setTimeout(function(){
+      var sum=0,u=new Uint8Array(3);crypto.getRandomValues(u);
+      [].forEach.call(coins,function(c,i){var back=u[i]%2===1;face(c,back);sum+=back?3:2}); // 背=3, 字=2
+      lines.push(sum);busy=false;$('icToss').disabled=false;render();
+      if(lines.length===6)$('icRes').scrollIntoView({behavior:'smooth',block:'nearest'});
+    },650);
+  };
+  $('icReset').onclick=function(){lines=[];[].forEach.call(coins,function(c){face(c,false)});render()};
+  window.icRender=render;render();
+})();
 })();
 
 (function(){var h=document.querySelector('header'),b=document.getElementById('menuBtn');
@@ -696,6 +822,7 @@ b.addEventListener('click',function(e){e.stopPropagation();set(!h.classList.cont
 document.getElementById('navLinks').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('click',function(e){if(!h.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+
 </script>
 </body>
 </html>
