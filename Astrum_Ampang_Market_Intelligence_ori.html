@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astrum Ampang Market Intelligence</title>
+<style>
+:root{
+  --bg:#f7f6f3;--panel:#fff;--fg:#1f2328;--muted:#6b7280;--line:#e5e3de;--bad:#c2410c;
+  --c0:#2f6fdb;--c1:#e0892b;--c2:#2a9d8f;--c3:#8b5cf6;--c4:#e76f51;--c5:#8d99ae;--cm:#cfd5de;--ref:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:2rem;margin:0}
+h2{font-size:1.25rem;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.02rem;margin:0}
+.sub{color:var(--muted);font-size:.85rem;margin:6px 0 12px}
+.take{max-width:80ch;font-size:1.02rem;margin:0}
+.take b{color:var(--c0)}
+nav{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem}
+nav a{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:3px 10px;border-radius:999px}
+nav a:hover{border-color:var(--c0);color:var(--c0)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tile .lbl{font-size:.8rem;color:var(--muted)}
+.tile .big{font-family:Georgia,serif;font-size:1.75rem;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .note{font-size:.8rem;color:var(--muted)}
+.tile.warn .big{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0;margin-bottom:14px}
+.grid .card{margin-bottom:0}
+.grid + .card{margin-top:14px}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+svg{width:100%;height:auto;display:block}
+svg text{font-size:11px;fill:var(--muted);font-family:inherit}
+svg text.lab{fill:var(--fg)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--muted);list-style:none;margin:0;padding:0}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.sw.line{height:0;border-top:2px dashed var(--ref);background:none!important}
+.tbl{overflow:auto;max-height:32rem}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th.n,td.n{text-align:right;white-space:nowrap}
+td.w{min-width:15rem}
+.pill{display:inline-block;padding:0 8px;border-radius:999px;border:1px solid var(--line);font-size:.75rem;font-weight:600}
+.pill.A{background:#e8f0fd;border-color:#b8cdf3}.pill.B{background:#fdf1e4;border-color:#f1cfa6}.pill.C{background:#f1f1f1}.pill.D{background:#efe9fd;border-color:#cfc1f5}
+.hbar{display:flex;flex-direction:column;gap:12px}
+.hrow .t{font-size:.82rem;margin-bottom:3px}
+.hrow .track{display:flex;align-items:center;gap:8px}
+.hrow .bar{height:16px;border-radius:3px;display:flex;overflow:hidden}
+.hrow .bar span{display:block;height:100%}
+.hrow .v{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.prose{max-width:80ch;display:flex;flex-direction:column;gap:12px;font-size:.97rem}
+.prose p,.prose ul{margin:0}
+.prose ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:6px}
+.prose h3{margin-top:8px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;font-size:.82rem;color:var(--muted);margin-top:16px}
+footer{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media print{body{background:#fff}.card,.tile{break-inside:avoid}nav{display:none}.tbl{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Astrum Ampang Market Intelligence</h1>
+  <p class="sub">Jalan Jelatek, Kuala Lumpur · Setia Awan Group · six towers plus Astrum Avenue shops · sales kit dated 1 Oct 2026, press from Sep 2021</p>
+  <p class="take">Astrum sold its volume on a low entry ticket of <b>RM230k</b> (<b>RM821</b> psf). Its last tower, Tower M, now lists at <b>RM1,300</b> psf, but buyers pay <b>RM877–944</b> psf after packages worth up to <b>32.6%</b> of the list price.</p>
+</header>
+
+<nav>
+  <a href="#project">Whole project</a><a href="#towerm-today">Tower M today</a><a href="#launches">Launch history</a><a href="#sizes">Size breakdown</a><a href="#sales">Sales milestones</a><a href="#towerm">Tower M pricing</a><a href="#after">After completion</a><a href="#explanation">Detailed explanation</a>
+</nav>
+
+<section id="project">
+  <h2>Whole project</h2>
+  <div class="tiles">
+    <div class="tile"><span class="lbl">Units planned</span><span class="big">5,228</span><span class="note">on 6.85 acres, leasehold</span></div>
+    <div class="tile"><span class="lbl">Take-up at topping-out, Dec 2025</span><span class="big">95%</span><span class="note">about 4,992 units sold, 263 left (estimate)</span></div>
+    <div class="tile"><span class="lbl">Average sales pace</span><span class="big">98</span><span class="note">units a month, Sep 2021 to Dec 2025</span></div>
+    <div class="tile"><span class="lbl">Units at 550 sf or smaller</span><span class="big">91.0%</span><span class="note">4,760 of 5,228 units across six towers</span></div>
+    <div class="tile"><span class="lbl">Entry ticket at launch</span><span class="big">RM230k</span><span class="note">2,720 studios of 280 sf, both towers fully taken up</span></div>
+  </div>
+</section>
+
+<section id="towerm-today">
+  <h2>Tower M today (sales kit, 1 Oct 2026)</h2>
+  <div class="tiles">
+    <div class="tile"><span class="lbl">List price per sf</span><span class="big">RM1,300</span><span class="note">same psf for every remaining unit type</span></div>
+    <div class="tile"><span class="lbl">Price paid per sf</span><span class="big">RM877–944</span><span class="note">furnished, after every rebate and incentive</span></div>
+    <div class="tile warn"><span class="lbl">Deepest package discount</span><span class="big">32.6%</span><span class="note">off the list price, largest duplex</span></div>
+    <div class="tile"><span class="lbl">Smallest unit: list price vs 2023 launch</span><span class="big">+13.3%</span><span class="note">from RM654,300 to RM741,000</span></div>
+    <div class="tile warn"><span class="lbl">Smallest unit: price paid vs 2023 list</span><span class="big">−17.8%</span><span class="note">buyer now pays RM537,900</span></div>
+  </div>
+</section>
+
+<section id="launches">
+  <h2>Launch history: size and entry price by tower</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Entry price per sf at each launch</h3>
+      <p class="note">Dot size is the number of units released. The band and dashed line show where Tower M sits today.</p>
+      <div id="chart-launch"></div>
+      <ul class="legend"><li><span class="sw" style="background:var(--c0)"></span>Tower M</li><li><span class="sw" style="background:var(--cm)"></span>Other towers</li><li><span class="sw line"></span>Tower M list, Oct 2026</li><li><span class="sw" style="background:var(--c0);opacity:.25"></span>Tower M price paid, Oct 2026</li></ul>
+    </div>
+    <div class="card">
+      <h3>Units released, running total</h3>
+      <p class="note">Each bar adds one tower in launch order. The dashed line is the estimated number sold at topping-out.</p>
+      <div id="chart-release"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tower roster</h3>
+    <p class="note">Entry price is the lowest advertised price at launch. Psf is that price divided by the smallest size.</p>
+    <div class="tbl"><table id="tbl-towers"></table></div>
+  </div>
+</section>
+
+<section id="sizes">
+  <h2>Size breakdown</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Units by size band</h3>
+      <p class="note">Bar length is the band's share of all units. The coloured part is what is sold or fully taken up.</p>
+      <div id="chart-bands" class="hbar"></div>
+      <ul class="legend"><li><span class="sw" style="background:var(--c0)"></span>Sold or fully taken up</li><li><span class="sw" style="background:var(--cm)"></span>Still on sale or not disclosed</li></ul>
+    </div>
+    <div class="card">
+      <h3>Price ladder: total price against size</h3>
+      <p class="note">Each size at its launch entry price, and for Tower M what buyers pay today. Dashed lines mark constant price per sf.</p>
+      <div id="chart-ladder"></div>
+      <ul class="legend"><li><span class="sw" style="background:var(--c1)"></span>Launch entry price</li><li><span class="sw" style="background:var(--c0)"></span>Paid by buyer, Oct 2026</li><li><span class="sw line"></span>Price per sf guide</li></ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Every size Astrum offered</h3>
+    <p class="note">Sizes, unit counts, entry prices and status by tower. Tower A's split between 450 sf and 550 sf, and Tower U's larger suites, are not published. Blank cells mean no published figure.</p>
+    <div class="tbl"><table id="tbl-sizes"></table></div>
+  </div>
+  <div class="prose">
+    <h3>What the size mix shows</h3>
+    <p>Astrum is mostly a small-unit project. <b>91.0%</b> of its units are 550 sf or smaller, and those bands are sold or fully taken up apart from the second SoHo Suites tower, whose sales were never published. The larger sizes exist only in Tower M, and that is where the unsold stock and the deepest packages are. Read across the price ladder: buyers took every size priced near the bottom of the chart, whatever its psf. The units still on sale are the ones whose total price sits highest.</p>
+  </div>
+</section>
+
+<section id="sales">
+  <h2>Sales progress, launch to date</h2>
+  <div class="card">
+    <h3>Pricing and sales milestones</h3>
+    <p class="note">Published take-up figures plus what the Tower M sales kit says at each update. No transacted prices are indexed yet because most towers are only now handing over.</p>
+    <div class="tbl"><table id="tbl-milestones"></table></div>
+  </div>
+</section>
+
+<section id="towerm">
+  <h2>Tower M: launch pricing against the current package</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>List price vs price paid, per sf</h3>
+      <p class="note">Launch list prices are known only for the smallest and largest units.</p>
+      <div id="chart-psf" class="hbar"></div>
+      <ul class="legend"><li><span class="sw" style="background:var(--c1)"></span>Launch list (2023)</li><li><span class="sw" style="background:var(--cm)"></span>List price (Oct 2026)</li><li><span class="sw" style="background:var(--c0)"></span>Paid by buyer (Oct 2026)</li></ul>
+    </div>
+    <div class="card">
+      <h3>How the package gets from list price to price paid</h3>
+      <p class="note">Each full bar is the list price. Only the first segment is what the buyer pays.</p>
+      <div id="chart-package" class="hbar"></div>
+      <ul class="legend"><li><span class="sw" style="background:var(--c0)"></span>Paid by buyer</li><li><span class="sw" style="background:var(--c1)"></span>First-stage rebate</li><li><span class="sw" style="background:var(--c2)"></span>Cash at loan drawdown</li><li><span class="sw" style="background:var(--c3)"></span>Cash at VP stage</li><li><span class="sw" style="background:var(--c4)"></span>VP incentive</li><li><span class="sw" style="background:var(--c5)"></span>Loan incentive, paid in instalments</li></ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Package detail by unit</h3>
+    <p class="note">The special rebate package covers the floors shown. The general package row is the kit's own worked example for unit M-39-07.</p>
+    <div class="tbl"><table id="tbl-package"></table></div>
+  </div>
+  <div class="card">
+    <h3>Tower M unit mix and what is still for sale</h3>
+    <p class="note">Unit counts from the car park allocation list (Sep 2023). Status from the Oct 2025 project brief and the Oct 2026 package.</p>
+    <div id="chart-mix" class="hbar"></div>
+    <ul class="legend"><li><span class="sw" style="background:var(--c0)"></span>Fully sold</li><li><span class="sw" style="background:var(--c1)"></span>Re-offered on the special package</li><li><span class="sw" style="background:var(--cm)"></span>Still on sale</li></ul>
+  </div>
+</section>
+
+<section id="after">
+  <h2>After completion: resale, rent, holding costs and shops</h2>
+  <div class="card">
+    <h3>Market evidence</h3>
+    <p class="note">Asking prices and asking rents are what owners hope for, not what they get. Treat them as a ceiling.</p>
+    <div class="tbl"><table id="tbl-market"></table></div>
+  </div>
+</section>
+
+<section id="explanation">
+  <h2>Detailed explanation</h2>
+  <div class="prose">
+    <h3>1. Astrum sold volume on the total price, not the psf</h3>
+    <p>The first two releases were studios of 280 sf at RM230,000, the lowest ticket for an address linked to an LRT station near KLCC. That ticket works out to RM821 psf, which is high for Jelatek. Buyers accepted it because the cheque was small. 2,720 studios across two towers reached full take-up within about a year of each opening.</p>
+
+    <h3>2. Each launch pushed psf up while keeping the ticket in reach</h3>
+    <p>SoHo Suites opened at RM956 psf in 2022. The second release in 2023 opened at RM1,049 psf, 9.7% higher. Tower M then launched its smallest unit at RM1,148 psf. Each step up in psf came with a move to larger units, so the total price also rose. That is where sales slowed.</p>
+
+    <h3>3. Tower M is where the model strains</h3>
+    <p>Tower M opened around early 2023 (estimated from its 54-month completion target) and was still described as "limited units available" in May 2024. By October 2026 the developer had raised the list price of the smallest unit by 13.3%. Over the same period, the price buyers actually pay fell 17.8% against the original list price. The gap is closed with five stacked layers: a first-stage rebate, cash at loan drawdown, cash at vacant possession, a VP incentive on the duplexes, and a loan incentive paid in instalments that works like a rental guarantee. The larger the unit, the deeper the package, up to 32.6%.</p>
+    <p>The kit's own example shows how the special floors work. The same 879 sf duplex is listed far higher on the special floors than on the general floors, yet the price paid differs much less. The raised list price mainly sets up a bigger headline discount.</p>
+
+    <h3>4. The smallest and cheapest units sold first</h3>
+    <p>The 570 sf executive units on the lower floors and the 718 sf dual-key units are marked fully sold. What remains is corner units, the higher standard floors and the duplexes. The October 2025 brief also marked 570 sf units as fully sold, yet the October 2026 kit offers 570 sf units again on levels 36 to 38. These are most likely cancelled or returned units being resold. Ask the Astrum sales team before quoting a sold-out figure.</p>
+
+    <h3>5. What the resale market will compare against</h3>
+    <p>Studio resale listings are already asking above the original launch price, but these are asking prices only. No transacted resale data is published yet, because the towers are handing over between 2026 and 2027. Rents are quoted across a wide range by size and furnishing. Holding costs are RM0.35 psf a month before sinking fund, and every unit is on commercial title. The shop lots were pitched to investors on rental yield, using today's rent and a hoped-for higher rent after completion.</p>
+
+    <h3>6. What this means for Lot 27011</h3>
+    <ul>
+      <li><b>Copy the product ideas that sold:</b> 2+1-bedroom layouts in a compact size, dual-key units, double-height duplexes on top floors, car parks allocated by floor, full furnishing, and a short-stay operator agreement signed with the SPA.</li>
+      <li><b>Do not copy the list-price psf.</b> Banks lend on the net price and valuers will use Astrum's net and resale prices as comparables, so a raised list price adds stamp duty for the buyer without adding loan amount.</li>
+      <li><b>Price to Astrum's net, not its list price, and keep the rebate small and simple.</b> Tower M shows that big headline discounts are a sign of stock that is not moving, and buyers in this corridor can now see both numbers.</li>
+      <li><b>Plan for Astrum's completed units as competition.</b> About five thousand units are reaching the rental and resale market just as Lot 27011 would launch.</li>
+    </ul>
+
+    <h3>Gaps in this research</h3>
+    <ul>
+      <li>Transacted prices: not yet indexed on Brickz, NAPIC or EdgeProp for Astrum. Ask the Astrum sales team or a panel valuer for completed SPA prices.</li>
+      <li>Take-up by tower: published only for the studio towers and the PR1MA block. Tower U and Tower M unsold counts are not disclosed.</li>
+      <li>Tower M's May 2023 incentive letter and SPA amendment are in the shared kit but could not be opened. They would show the launch-stage package to compare with today's.</li>
+    </ul>
+  </div>
+  <div class="tiers">
+    <div><span class="pill A">A</span> Developer's own sales kit in the shared folders</div>
+    <div><span class="pill B">B</span> Press reports and developer statements</div>
+    <div><span class="pill C">C</span> Portal asking prices and asking rents</div>
+    <div><span class="pill D">D</span> Our own estimate or count</div>
+  </div>
+</section>
+
+<footer>Sources: Tower M sales kit (updated 1 Oct 2026), The Edge, EdgeProp, NST, StarProperty, PropertyGuru, Mudah, MyRumahBaru. Asking prices and rents are indicative only and are not transacted prices.</footer>
+</div>
+
+<script>
+// ===== Data =====
+var TOWERS=[
+ {tower:'A',phase:1,product:'RMM / PR1MA SoHo & serviced apt',units:712,size:'450–550 sf',launch:'2021-09-13',rm:230000,psf:511,take:'Fully sold (Dec 2025)',done:'Q1 2026',tier:'B'},
+ {tower:'S',phase:1,product:'SoHo Transit 1 (studio)',units:1360,size:'280 sf',launch:'2021-09-13',rm:230000,psf:821,take:'90% Mar 2022 → 98% May 2022 → 100% Jul 2022',done:'Q1–Q3 2026',tier:'B'},
+ {tower:'T',phase:2,product:'SoHo Suites 1',units:664,size:'450 sf',launch:'2022-03-15',rm:430000,psf:956,take:'Full take-up (reported May 2023)',done:'2026',tier:'B'},
+ {tower:'R',phase:2,product:'SoHo Transit 2 (studio)',units:1360,size:'280 sf',launch:'2022-07-27',rm:230000,psf:821,take:'Full take-up (reported May 2023)',done:'2026',tier:'B'},
+ {tower:'U',phase:3,product:'SoHo Suites 2',units:664,size:'from 450 sf',launch:'2023-05-15',rm:472000,psf:1049,take:'Not disclosed',done:'Q3 2027',tier:'B'},
+ {tower:'M',phase:3,product:'Serviced residences (2–3 bed + duplex)',units:468,size:'570–1,030 sf',launch:'2023-03-01',rm:654300,psf:1148,take:'Limited units (May 2024); special rebate stock (Oct 2026)',done:'Q3 2027 (kit) / Dec 2027 (EdgeProp)',tier:'A'}
+];
+var SIZES=[
+ {size:280,label:'280 sf',tower:'S',product:'SoHo Transit 1',cfg:'Studio',units:1360,lp:230000,lpsf:821,np:null,npsf:null,status:'Fully taken up (Jul 2022)',grp:'sold',tier:'B'},
+ {size:280,label:'280 sf',tower:'R',product:'SoHo Transit 2',cfg:'Studio',units:1360,lp:230000,lpsf:821,np:null,npsf:null,status:'Full take-up (reported May 2023)',grp:'sold',tier:'B'},
+ {size:450,label:'450–550 sf',tower:'A',product:'RMM / PR1MA',cfg:'Studio and 1-bed (split not published)',units:712,lp:230000,lpsf:511,np:null,npsf:null,status:'Fully sold (Dec 2025)',grp:'sold',tier:'B'},
+ {size:450,label:'450 sf',tower:'T',product:'SoHo Suites 1',cfg:'Suite',units:664,lp:430000,lpsf:956,np:null,npsf:null,status:'Full take-up (reported May 2023)',grp:'sold',tier:'B'},
+ {size:450,label:'from 450 sf',tower:'U',product:'SoHo Suites 2',cfg:'Suite',units:664,lp:472000,lpsf:1049,np:null,npsf:null,status:'Not disclosed',grp:'unknown',tier:'B'},
+ {size:570,label:'570 sf',tower:'M',product:'Serviced residence',cfg:'2+1R 1B',units:224,lp:654300,lpsf:1148,np:537900,npsf:944,status:'L10–26 sold; L36–38 re-offered',grp:'reoffer',tier:'A'},
+ {size:668,label:'668 sf',tower:'M',product:'Serviced residence',cfg:'2+1R 1B corner',units:82,lp:null,lpsf:null,np:623560,npsf:933,status:'On sale (L36–38 special package)',grp:'onsale',tier:'A'},
+ {size:718,label:'718 sf',tower:'M',product:'Serviced residence',cfg:'2R 2B dual-key',units:34,lp:null,lpsf:null,np:null,npsf:null,status:'Fully sold',grp:'sold',tier:'A'},
+ {size:879,label:'879 sf',tower:'M',product:'Serviced residence',cfg:'3R 2B duplex',units:84,lp:null,lpsf:null,np:733970,npsf:835,status:'On sale (general and special package)',grp:'onsale',tier:'A'},
+ {size:1030,label:'1,030 sf',tower:'M',product:'Serviced residence',cfg:'3R 2B duplex corner',units:44,lp:1035400,lpsf:1005,np:903100,npsf:877,status:'On sale (L48–49 special package)',grp:'onsale',tier:'A'}
+];
+var MILESTONES=[
+ ['2021-09-13','A + S','Phase 1 launched: SoHo Transit 280 sf from RM230k; PR1MA 450 sf RM230k and 550 sf RM250k','B','The Edge 6 Sep 2021'],
+ ['2021-09-13','M','Serviced apartments indicated at 550–1,000 sf from RM495k (pre-launch guidance)','B','The Edge 6 Sep 2021'],
+ ['2022-03-15','T','SoHo Suites 1 registration opens from RM430k (450 sf); SoHo Transit 1 at 90% take-up','B','NST Mar 2022'],
+ ['2022-05-16','S','SoHo Transit 1 98% taken up','B','The Edge 16 May 2022'],
+ ['2022-07-27','R','SoHo Transit 2 (1,360 × 280 sf) opens at RM230k; SoHo Transit 1 at 100%','B','EdgeProp 28 Jul 2022'],
+ ['2023-03-01','M','Tower M first SPAs (est.): 570 sf from RM654,300; range up to RM1,035,400','A','SR_Project Brief / MyRumahBaru'],
+ ['2023-05-15','U','SoHo Suites 2 (664 units) launched from RM472k; earlier products reported fully taken up','B','PropertyGuru 15 May 2023'],
+ ['2023-05-26','M','Tower M incentive letter issued (file in sales kit; contents not read)','A','Sales kit Docs folder'],
+ ['2023-09-22','M','Car park allocation V4: 468 units; 1 bay L10–26 / 2 bays L27–49','A','SA_Car Park Allocation 22 Sep 2023'],
+ ['2024-01-18','M','Short-term rental operator (MapleHome) added to sales kit','A','Sales kit folder'],
+ ['2024-05-31','M','Tower M units "still available though limited"','B','StarProperty 31 May 2024'],
+ ['2025-10-07','M','Project brief: 570 sf standard units marked FULLY SOLD; from RM654,300','A','SR_Project Brief 7 Oct 2025'],
+ ['2025-12-03','All','All six towers topped out; 95% overall take-up; PR1MA block sold out','B','EdgeProp 3 Dec 2025'],
+ ['2026-09-01','S/R','Sub-sale ask: 280 sf at RM288k (partly furnished)','C','PropertyGuru listing 502009804'],
+ ['2026-10-01','M','Special rebate package: list RM1,300 psf; net RM877–944 psf; 570 sf executive and 718 sf dual-key FULLY SOLD','A','SA_Package (sales kit) updated 1 Oct 2026']
+];
+var EVOL=[
+ {unit:'570 sf',s:0,psf:1148,rm:654300},{unit:'570 sf',s:1,psf:1300,rm:741000},{unit:'570 sf',s:2,psf:944,rm:537900},
+ {unit:'668 sf',s:1,psf:1300,rm:868400},{unit:'668 sf',s:2,psf:933,rm:623560},
+ {unit:'879 sf',s:1,psf:1300,rm:1142700},{unit:'879 sf',s:2,psf:889,rm:781430},
+ {unit:'1,030 sf',s:0,psf:1005,rm:1035400},{unit:'1,030 sf',s:1,psf:1300,rm:1339000},{unit:'1,030 sf',s:2,psf:877,rm:903100}
+];
+var PACKAGE=[
+ {unit:'570 sf 2+1R 1B',floors:'L36–38',bays:2,pkg:'Special rebate',spa:741000,reb:74100,dd:30000,vp:63000,ivp:0,loan:36000,net:537900,spsf:1300,npsf:944,disc:0.274},
+ {unit:'668 sf 2+1R 1B corner',floors:'L36–38',bays:2,pkg:'Special rebate',spa:868400,reb:86840,dd:30000,vp:68000,ivp:0,loan:60000,net:623560,spsf:1300,npsf:933,disc:0.282},
+ {unit:'879 sf 3R 2B duplex',floors:'L48–49',bays:2,pkg:'Special rebate',spa:1142700,reb:114270,dd:30000,vp:110000,ivp:35000,loan:72000,net:781430,spsf:1300,npsf:889,disc:0.316},
+ {unit:'1,030 sf 3R 2B duplex corner',floors:'L48–49',bays:2,pkg:'Special rebate',spa:1339000,reb:133900,dd:30000,vp:140000,ivp:60000,loan:72000,net:903100,spsf:1300,npsf:877,disc:0.326},
+ {unit:'879 sf duplex (unit M-39-07)',floors:'L39',bays:2,pkg:'General (sample)',spa:893300,reb:89330,dd:30000,vp:0,ivp:40000,loan:0,net:733970,spsf:1016,npsf:835,disc:0.178}
+];
+var MIX=[
+ {unit:'570 sf (L10–26)',floors:'L10–26',bays:1,units:128,st:'Fully sold',g:0},
+ {unit:'570 sf (L27–38)',floors:'L27–38',bays:2,units:96,st:'Re-offered at L36–38',g:1},
+ {unit:'668 sf corner (L10–26)',floors:'L10–26',bays:1,units:34,st:'On general package',g:2},
+ {unit:'668 sf corner (L27–38)',floors:'L27–38',bays:2,units:48,st:'Re-offered at L36–38',g:1},
+ {unit:'718 sf dual-key',floors:'L10–26',bays:1,units:34,st:'Fully sold',g:0},
+ {unit:'879 sf duplex',floors:'L39–49',bays:2,units:84,st:'On sale (general + special)',g:2},
+ {unit:'1,030 sf duplex corner',floors:'L39–49',bays:2,units:44,st:'On sale (general + special)',g:2}
+];
+var MARKET=[
+ ['Resale','280 sf studio asking price','RM288,000 (RM1,029 psf), partly furnished','Sep 2026','C','PropertyGuru listing 502009804'],
+ ['Resale','Asking sale range across Astrum listings','RM585 – RM1,328 psf','Oct 2026','C','PropertyGuru project page'],
+ ['Rental','280 sf studio asking rent (fully furnished)','RM1,700 / month','Nov 2026','C','Mudah listing'],
+ ['Rental','Rent range by size and furnishing','RM1,100 – RM2,500 / month','Jun 2026','C','EdgeProp 23 Jun 2026'],
+ ['Holding cost','Maintenance fee','RM0.35 psf / month (excl. sinking fund)','Oct 2025','A','SR_Project Brief Oct 2025'],
+ ['Holding cost','Short-stay operator','MOU with MapleHome signed alongside SPA; keys handed to operator at VP','Jan 2024','A','SR_Project Brief Oct 2025'],
+ ['Astrum Avenue shops','Shop lots','27 lots from 917 to 12,639 sf; RM1.4m – RM14m','Feb 2024','A','Astrum Avenue Project Brief Feb 2024'],
+ ['Astrum Avenue shops','Lot 15 (3 floors incl. loft)','3,153 sf at RM3,530,800 (RM1,120 psf)','Feb 2024','A','Astrum Avenue Project Brief Feb 2024'],
+ ['Astrum Avenue shops','Package','10% rebate; 20% down payment; free SPA and loan legal fees; 10% Bumi discount','Feb 2024','A','Astrum Avenue Project Brief Feb 2024'],
+ ['Astrum Avenue shops','Yield pitch','7.06% at RM6.80 psf rent; 10.38% at RM10 psf target','Feb 2024','A','Astrum Avenue Project Brief Feb 2024']
+];
+
+// ===== Helpers =====
+var C=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function n(v){return v==null?'':v.toLocaleString('en-US')}
+function rm(v){return v==null?'':'RM'+Math.round(v).toLocaleString('en-US')}
+function rmk(v){return v>=1e6?'RM'+(+(v/1e6).toFixed(2))+'m':'RM'+Math.round(v/1000)+'k'}
+function pct(v){return (v*100).toFixed(1)+'%'}
+function ym(s){var p=s.split('-');return MON[+p[1]-1]+' '+p[0]}
+function dmy(s){var p=s.split('-');return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
+function sh(s){var p=s.split('-');return MON[+p[1]-1]+" '"+p[0].slice(2)}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function pill(t){return '<span class="pill '+t+'">'+t+'</span>'}
+function table(id,cols,rows){
+  var h='<thead><tr>'+cols.map(function(c){return '<th'+(c.n?' class="n"':'')+'>'+c.h+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr>'+cols.map(function(c){var v=c.f(r);return '<td class="'+(c.n?'n':'')+(c.w?' w':'')+'">'+(c.raw?v:esc(v))+'</td>'}).join('')+'</tr>'});
+  document.getElementById(id).innerHTML=h+'</tbody>';
+}
+function svg(w,h){return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'}
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.c?' class="'+o.c+'"':'')+(o.dy?' dy="'+o.dy+'"':'')+'>'+esc(s)+'</text>'}
+
+// ===== Tables =====
+table('tbl-towers',[
+ {h:'Tower',f:function(r){return r.tower}},{h:'Phase',n:1,f:function(r){return r.phase}},{h:'Product',f:function(r){return r.product}},
+ {h:'Units',n:1,f:function(r){return n(r.units)}},{h:'Sizes',f:function(r){return r.size}},{h:'Launch',f:function(r){return ym(r.launch)}},
+ {h:'Entry price',n:1,f:function(r){return rm(r.rm)}},{h:'Entry psf',n:1,f:function(r){return rm(r.psf)}},
+ {h:'Take-up reported',w:1,f:function(r){return r.take}},{h:'Completion',f:function(r){return r.done}},{h:'Evidence',raw:1,f:function(r){return pill(r.tier)}}
+],TOWERS);
+table('tbl-sizes',[
+ {h:'Size',f:function(r){return r.label}},{h:'Tower',f:function(r){return r.tower}},{h:'Product',f:function(r){return r.product}},{h:'Layout',f:function(r){return r.cfg}},
+ {h:'Units',n:1,f:function(r){return n(r.units)}},{h:'Launch price',n:1,f:function(r){return rm(r.lp)}},{h:'Launch psf',n:1,f:function(r){return rm(r.lpsf)}},
+ {h:'Paid now',n:1,f:function(r){return rm(r.np)}},{h:'Paid psf',n:1,f:function(r){return rm(r.npsf)}},{h:'Status',f:function(r){return r.status}},{h:'Evidence',raw:1,f:function(r){return pill(r.tier)}}
+],SIZES);
+table('tbl-milestones',[
+ {h:'Date',f:function(r){return dmy(r[0])}},{h:'Tower',f:function(r){return r[1]}},
+ {h:'What happened',w:1,f:function(r){return r[2]}},{h:'Evidence',raw:1,f:function(r){return pill(r[3])}},{h:'Source',f:function(r){return r[4]}}
+],MILESTONES);
+table('tbl-package',[
+ {h:'Unit',f:function(r){return r.unit}},{h:'Floors',f:function(r){return r.floors}},{h:'Bays',n:1,f:function(r){return r.bays}},{h:'Package',f:function(r){return r.pkg}},
+ {h:'List (SPA)',n:1,f:function(r){return rm(r.spa)}},{h:'Rebate',n:1,f:function(r){return rm(r.reb)}},{h:'Drawdown cash',n:1,f:function(r){return rm(r.dd)}},
+ {h:'VP cash',n:1,f:function(r){return rm(r.vp)}},{h:'VP incentive',n:1,f:function(r){return rm(r.ivp)}},{h:'Loan incentive',n:1,f:function(r){return rm(r.loan)}},
+ {h:'Paid',n:1,f:function(r){return rm(r.net)}},{h:'List psf',n:1,f:function(r){return rm(r.spsf)}},{h:'Paid psf',n:1,f:function(r){return rm(r.npsf)}},{h:'Discount',n:1,f:function(r){return pct(r.disc)}}
+],PACKAGE);
+table('tbl-market',[
+ {h:'Area',f:function(r){return r[0]}},{h:'Item',f:function(r){return r[1]}},{h:'Figure',w:1,f:function(r){return r[2]}},
+ {h:'As of',f:function(r){return r[3]}},{h:'Evidence',raw:1,f:function(r){return pill(r[4])}},{h:'Source',f:function(r){return r[5]}}
+],MARKET);
+
+// ===== Chart 1: entry psf by launch =====
+(function(){
+  var W=600,H=320,l=56,r=20,t=16,b=30;
+  var x0=Date.parse('2021-06-01'),x1=Date.parse('2023-09-01');
+  function x(d){return l+16+(Date.parse(d)-x0)/(x1-x0)*(W-r-28-l-16)}
+  function y(v){return H-b-v/1400*(H-b-t)}
+  var s=svg(W,H);
+  [0,200,400,600,800,1000,1200,1400].forEach(function(v){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/>'+T(l-6,y(v),'RM'+n(v),{a:'end',dy:'0.32em'})});
+  ['2021-09-01','2022-03-01','2022-09-01','2023-03-01','2023-09-01'].forEach(function(d){s+=T(x(d),H-b+16,sh(d),{a:'middle'})});
+  s+='<rect x="'+l+'" width="'+(W-r-l)+'" y="'+y(944)+'" height="'+(y(877)-y(944))+'" fill="var(--c0)" opacity=".18"/>';
+  s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(1300)+'" y2="'+y(1300)+'" stroke="var(--ref)" stroke-dasharray="4 3"/>';
+  s+=T(W-r,y(1300)-6,'Tower M list RM1,300',{a:'end'})+T(W-r,y(877)+14,'Tower M paid RM877–944',{a:'end'});
+  TOWERS.forEach(function(d){
+    var rad=Math.max(4,Math.sqrt(d.units/1400)*15),cx=x(d.launch),cy=y(d.psf);
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="'+(d.tower==='M'?'var(--c0)':'var(--cm)')+'" stroke="#fff" stroke-width="1.5"><title>Tower '+d.tower+' · '+esc(d.product)+'\nLaunched '+ym(d.launch)+'\nFrom '+rm(d.rm)+' · '+rm(d.psf)+' psf\n'+n(d.units)+' units · '+d.size+'</title></circle>';
+    s+=T(cx+rad+4,cy,d.tower,{c:'lab',dy:'0.32em'});
+  });
+  document.getElementById('chart-launch').innerHTML=s+'</svg>';
+})();
+
+// ===== Chart 2: units released =====
+(function(){
+  var rows=TOWERS.slice().sort(function(a,b){return a.launch<b.launch?-1:a.launch>b.launch?1:(a.tower<b.tower?-1:1)});
+  var c=0;rows.forEach(function(d){c+=d.units;d.cum=c});
+  var sold=Math.round(5255*0.95),W=600,H=320,l=52,r=16,t=20,b=44,max=6000;
+  function y(v){return H-b-v/max*(H-b-t)}
+  var bw=(W-l-r)/rows.length,s=svg(W,H);
+  [0,1000,2000,3000,4000,5000,6000].forEach(function(v){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/>'+T(l-6,y(v),n(v),{a:'end',dy:'0.32em'})});
+  rows.forEach(function(d,i){
+    var cx=l+bw*i+bw/2,w=Math.min(40,bw*.6);
+    s+='<rect x="'+(cx-w/2)+'" y="'+y(d.cum)+'" width="'+w+'" height="'+(y(0)-y(d.cum))+'" rx="3" fill="var(--c0)" opacity=".85"><title>'+ym(d.launch)+' · Tower '+d.tower+'\n'+esc(d.product)+'\n+'+n(d.units)+' units\nRunning total '+n(d.cum)+'</title></rect>';
+    s+=T(cx,y(d.cum)-5,n(d.cum),{a:'middle',c:'lab'})+T(cx,H-b+15,d.tower,{a:'middle'});
+    if(!(i>0&&rows[i-1].launch.slice(0,7)===d.launch.slice(0,7)))s+=T(cx,H-b+30,sh(d.launch),{a:'middle'});
+  });
+  s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(sold)+'" y2="'+y(sold)+'" stroke="var(--ref)" stroke-dasharray="4 3"/>'+T(l+4,y(sold)-6,'Est. sold by Dec 2025: '+n(sold));
+  document.getElementById('chart-release').innerHTML=s+'</svg>';
+})();
+
+// ===== Horizontal bar helper =====
+function hbars(id,rows,maxV){
+  document.getElementById(id).innerHTML=rows.map(function(r){
+    var tot=r.segs.reduce(function(a,b){return a+b.v},0);
+    var segs=r.segs.map(function(sg){return '<span style="width:'+(tot?sg.v/tot*100:0)+'%;background:'+sg.c+'" title="'+esc(sg.tip||'')+'"></span>'}).join('');
+    return '<div class="hrow"><div class="t">'+esc(r.label)+'</div><div class="track"><div class="bar" style="width:'+(tot/maxV*88)+'%">'+segs+'</div><span class="v">'+esc(r.val)+'</span></div></div>';
+  }).join('');
+}
+
+// ===== Chart 3: size bands =====
+(function(){
+  var bands=[['Studio, 280 sf',0,300],['Suite and PR1MA, 450–550 sf',301,560],['Compact 2-bed, 570–718 sf',561,800],['Duplex 3-bed, 879–1,030 sf',801,5000]];
+  var all=SIZES.reduce(function(a,r){return a+r.units},0);
+  var rows=bands.map(function(b){
+    var rs=SIZES.filter(function(r){return r.size>=b[1]&&r.size<=b[2]});
+    var u=rs.reduce(function(a,r){return a+r.units},0),sold=rs.filter(function(r){return r.grp==='sold'}).reduce(function(a,r){return a+r.units},0);
+    var tw=rs.map(function(r){return r.tower}).filter(function(t,i,a){return a.indexOf(t)===i}).join(', ');
+    return {label:b[0]+' · '+n(u)+' units · Tower '+tw,val:pct(u/all),segs:[{v:sold/all,c:'var(--c0)',tip:n(sold)+' units sold or fully taken up'},{v:(u-sold)/all,c:'var(--cm)',tip:n(u-sold)+' units still on sale or not disclosed'}]};
+  });
+  hbars('chart-bands',rows,0.53);
+})();
+
+// ===== Chart 4: price ladder =====
+(function(){
+  var W=600,H=340,l=60,r=16,t=14,b=34;
+  function x(v){return l+(v-200)/900*(W-l-r)}
+  function y(v){return H-b-v/1200000*(H-b-t)}
+  var s=svg(W,H);
+  [0,200000,400000,600000,800000,1000000,1200000].forEach(function(v){s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/>'+T(l-6,y(v),v===0?'RM0':rmk(v),{a:'end',dy:'0.32em'})});
+  [200,400,600,800,1000].forEach(function(v){s+=T(x(v),H-b+16,n(v)+(v===1000?' sf':''),{a:'middle'})});
+  [800,1000,1200].forEach(function(g){var ze=Math.min(1100,1200000/g);s+='<line x1="'+x(200)+'" y1="'+y(200*g)+'" x2="'+x(ze)+'" y2="'+y(ze*g)+'" stroke="var(--ref)" stroke-dasharray="3 4" opacity=".7"/>'+T(x(ze)+(g===1200?-4:0),y(ze*g)+(g===800?14:-6),'RM'+n(g)+' psf',{a:'end'})});
+  SIZES.forEach(function(d){if(d.lp&&d.np)s+='<line x1="'+x(d.size)+'" x2="'+x(d.size)+'" y1="'+y(d.lp)+'" y2="'+y(d.np)+'" stroke="var(--muted)" stroke-width="1.5"/>'});
+  var seen={};
+  SIZES.forEach(function(d){
+    [[d.lp,d.lpsf,'Launch entry price','var(--c1)'],[d.np,d.npsf,'Paid by buyer, Oct 2026','var(--c0)']].forEach(function(p){
+      if(!p[0])return;
+      s+='<circle cx="'+x(d.size)+'" cy="'+y(p[0])+'" r="6" fill="'+p[3]+'" stroke="#fff" stroke-width="1.5"><title>'+esc(d.label+' · Tower '+d.tower+' · '+d.product+'\n'+p[2]+': '+rm(p[0])+' ('+rm(p[1])+' psf)\n'+n(d.units)+' units · '+d.cfg+'\n'+d.status)+'</title></circle>';
+      var k=d.size+'|'+p[0];if(seen[k])return;seen[k]=1;
+      if(d.tower==='M'&&d.np&&p[0]===d.lp)return;
+      if(d.size===280&&d.tower==='R')return;
+      var lab=d.tower+' '+d.label.replace('from ','');
+      if(d.size===450&&d.tower!=='A'){s+=T(x(d.size)+9,y(p[0]),lab,{c:'lab',dy:'0.32em'});return}
+      s+=T(x(d.size)+(d.size>=1000?-9:9),y(p[0])+(d.size===450?12:0),d.size===280?'S/R 280 sf':lab,{c:'lab',dy:'0.32em',a:d.size>=1000?'end':null});
+    });
+  });
+  document.getElementById('chart-ladder').innerHTML=s+'</svg>';
+})();
+
+// ===== Chart 5: Tower M psf over time =====
+(function(){
+  var names=['Launch list (2023)','List price (Oct 2026)','Paid by buyer (Oct 2026)'],cols=['var(--c1)','var(--cm)','var(--c0)'];
+  var units=[];EVOL.forEach(function(d){if(units.indexOf(d.unit)<0)units.push(d.unit)});
+  document.getElementById('chart-psf').innerHTML=units.map(function(u){
+    return '<div class="hrow"><div class="t"><b>'+u+'</b></div>'+EVOL.filter(function(d){return d.unit===u}).map(function(d){
+      return '<div class="track" style="margin-bottom:3px"><div class="bar" style="width:'+(d.psf/1400*85)+'%"><span style="width:100%;background:'+cols[d.s]+'" title="'+esc(names[d.s]+': '+rm(d.rm)+' total')+'"></span></div><span class="v">'+rm(d.psf)+' · '+names[d.s]+'</span></div>';
+    }).join('')+'</div>';
+  }).join('');
+})();
+
+// ===== Chart 6: package breakdown =====
+(function(){
+  var keys=[['net','Paid by buyer'],['reb','First-stage rebate'],['dd','Cash at loan drawdown'],['vp','Cash at VP stage'],['ivp','VP incentive'],['loan','Loan incentive']];
+  var max=1339000;
+  document.getElementById('chart-package').innerHTML=PACKAGE.map(function(d){
+    var segs=keys.map(function(k,i){return d[k[0]]?'<span style="width:'+(d[k[0]]/d.spa*100)+'%;background:'+C[i]+'" title="'+esc(k[1]+': '+rm(d[k[0]]))+'"></span>':''}).join('');
+    return '<div class="hrow"><div class="t">'+esc(d.unit+' · '+d.floors+' · '+d.pkg)+'</div><div class="track"><div class="bar" style="width:'+(d.spa/max*82)+'%">'+segs+'</div><span class="v">List '+rmk(d.spa)+' → paid '+rmk(d.net)+' (−'+pct(d.disc)+')</span></div></div>';
+  }).join('');
+})();
+
+// ===== Chart 7: Tower M unit mix =====
+(function(){
+  var cols=['var(--c0)','var(--c1)','var(--cm)'];
+  document.getElementById('chart-mix').innerHTML=MIX.map(function(d){
+    return '<div class="hrow"><div class="t">'+esc(d.unit+' · '+d.bays+(d.bays===1?' bay':' bays')+' · '+d.st)+'</div><div class="track"><div class="bar" style="width:'+(d.units/128*85)+'%"><span style="width:100%;background:'+cols[d.g]+'" title="'+esc(d.units+' units on '+d.floors)+'"></span></div><span class="v">'+d.units+' units</span></div></div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
