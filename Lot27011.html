@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lot 27011 land to GDV</title>
+<title>Lot 27011 land to GDV (Copy)</title>
 <meta name="claude:search" content="An editable rule-of-thumb planning page for a mixed development: change plot ratio, shop space and prices and see homes, indicative value and cost scenarios. Simple presenter view and a full working view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +88,8 @@ ul.todo{margin:0;padding-left:18px;columns:2 300px}
 ul.todo li{margin-bottom:6px;break-inside:avoid}
 .src{font-size:12px;color:var(--muted);margin-top:10px}
 body.presenter .working{display:none}
+input[type=range]{touch-action:pan-y}
+@media (max-width:760px){#fzt{min-width:0!important;display:block}#fzt thead{display:none}#fzt tbody{display:block}#fzt tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;padding:8px 0;border-bottom:1px solid var(--line)}#fzt tbody tr.grp{background:var(--paper);padding:8px 6px}#fzt tbody tr td{border:0;padding:2px 0;min-width:0;text-align:left}#fzt tbody tr td:first-child{grid-column:1/-1;padding-bottom:4px}#fzt tbody td:nth-child(2)::before{content:"Cautious"}#fzt tbody td:nth-child(3)::before{content:"Expected"}#fzt tbody td:nth-child(4)::before{content:"Strong"}#fzt tbody td:not(:first-child)::before{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-weight:500}#fzt tbody tr:has(.fzcell){grid-template-columns:1fr}#fzt tbody tr:has(.fzcell) td:not(:first-child){display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;padding:6px 0}#fzt .fzcell{align-items:stretch;gap:6px}#fzt .fzcell input[type=range]{width:100%;height:38px}#fzt .fzbox{align-self:flex-end}#fzt .fzbox input[type=number]{width:72px;min-height:38px}}
 @media (max-width:760px),(max-height:560px){.strip{position:static}.tile b{font-size:22px}.tile{padding:6px 10px}}
 body:not(.showgoal) .goalx{display:none}
 body:not(.showprem) .prem{display:none}
@@ -232,7 +234,7 @@ td .pr{grid-template-columns:minmax(110px,1fr) 100px} h3{font:600 15px var(--dis
   </div>
   <h3>What are the shops, offices and hotel worth per sq ft?</h3>
   <p class="lead" style="margin-bottom:8px">Plan is the value we use for each space.<span class="mkt"> Current market valuation is what recent sales and rents support today.</span> Drag or type, and the totals below follow.</p>
-  <div class="tablewrap"><table class="ph" style="min-width:600px"><thead><tr><th>Item</th><th>Plan RM psf</th><th class="mktcol">Current market valuation RM psf</th></tr></thead><tbody><tr><td>Retail</td><td><div class="pr"><input id="p_ret_r" type="range" min="500" max="1700" step="5" value="1000" aria-label="Retail plan value slider"><input id="p_ret" type="number" step="10" value="1000"></div></td><td class="mktcol"><div class="pr"><input id="c_ret_r" type="range" min="500" max="1700" step="5" value="845" aria-label="Retail market valuation slider"><input id="c_ret" type="number" step="10" value="845"></div></td></tr><tr><td>Office</td><td><div class="pr"><input id="p_off_r" type="range" min="500" max="1500" step="5" value="1000" aria-label="Office plan value slider"><input id="p_off" type="number" step="10" value="1000"></div></td><td class="mktcol"><div class="pr"><input id="c_off_r" type="range" min="500" max="1500" step="5" value="900" aria-label="Office market valuation slider"><input id="c_off" type="number" step="10" value="900"></div></td></tr><tr><td>Hotel</td><td><div class="pr"><input id="p_hot_r" type="range" min="500" max="1500" step="5" value="1000" aria-label="Hotel plan value slider"><input id="p_hot" type="number" step="10" value="1000"></div></td><td class="mktcol"><div class="pr"><input id="c_hot_r" type="range" min="500" max="1500" step="5" value="950" aria-label="Hotel market valuation slider"><input id="c_hot" type="number" step="10" value="950"></div></td></tr></tbody></table></div>
+  <div class="tablewrap"><table class="ph" style="min-width:600px"><thead><tr><th>Item</th><th>Plan RM psf</th><th class="mktcol">Current market valuation RM psf</th></tr></thead><tbody><tr><td>Retail</td><td><div class="pr"><input id="p_ret_r" type="range" min="500" max="1700" step="5" value="1000" aria-label="Retail plan value slider"><input id="p_ret" type="number" step="10" value="1000"></div></td><td class="mktcol"><div class="pr"><input id="c_ret_r" type="range" min="500" max="1700" step="5" value="845" aria-label="Retail market valuation slider"><input id="c_ret" type="number" step="10" value="845"></div></td></tr><tr><td>Office</td><td><div class="pr"><input id="p_off_r" type="range" min="500" max="1500" step="5" value="900" aria-label="Office plan value slider"><input id="p_off" type="number" step="10" value="900"></div></td><td class="mktcol"><div class="pr"><input id="c_off_r" type="range" min="500" max="1500" step="5" value="900" aria-label="Office market valuation slider"><input id="c_off" type="number" step="10" value="900"></div></td></tr><tr><td>Hotel</td><td><div class="pr"><input id="p_hot_r" type="range" min="500" max="1500" step="5" value="900" aria-label="Hotel plan value slider"><input id="p_hot" type="number" step="10" value="900"></div></td><td class="mktcol"><div class="pr"><input id="c_hot_r" type="range" min="500" max="1500" step="5" value="950" aria-label="Hotel market valuation slider"><input id="c_hot" type="number" step="10" value="950"></div></td></tr></tbody></table></div>
   <p class="src">Shop, office and hotel values are plan assumptions, set with reference to comparable sales and rents in the area. They stay placeholders until a valuer reports and tenants and operators are signed.<span class="mkt"> Market valuation figures are rule-of-thumb values for discussion and will change with the market.</span></p>
 </section>
 
@@ -265,10 +267,10 @@ td .pr{grid-template-columns:minmax(110px,1fr) 100px} h3{font:600 15px var(--dis
   <div class="notice"><b>Illustration only, outside ONZ's scope.</b> The costs below are placeholders to show the structure of a feasibility study. They are not confirmed, and ONZ Properties does not stand behind them. Only the GDV above comes from our part.</div>
   <p class="lead">A rule-of-thumb appraisal in the usual form: value, less costs, equals what is left before land and the developer's return. Three cases are shown side by side. It is not a feasibility study.</p>
   <style>.fzc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;flex:1;min-width:150px;min-height:0;cursor:pointer}.fzc.on{border:2px solid var(--accent);padding:11px 13px}.fzc small{display:block;color:var(--muted);font-size:13px}.fzc b{display:block;font:500 22px var(--mono)}.fzseg{height:46px;display:flex;border-radius:8px;overflow:hidden;margin:8px 0 6px}.fzseg div{display:flex;align-items:center;justify-content:center;font:500 13px var(--mono);overflow:hidden}.fzlab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.fzscale{position:relative;height:30px;margin:30px 0 6px;background:var(--line);border-radius:6px}.fzband{position:absolute;top:0;height:30px;background:var(--accent-soft);border-left:2px solid var(--accent);border-right:2px solid var(--accent)}.fzmk{position:absolute;top:-6px;width:3px;height:42px;border-radius:2px}.fzmkl{position:absolute;font-size:12px;transform:translateX(-50%);white-space:nowrap}.fzh{font-size:13px;color:var(--muted);margin:16px 0 2px}</style>
-
-
-
-
+  
+  
+  
+  
   <style>#fzt th,#fzt td{padding:6px 6px}#fzt td.fzlab{text-align:left}.fzcell{display:flex;flex-direction:column;align-items:center;gap:3px}.fzcell input[type=range]{width:92%;margin:0}.fzbox{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--muted);white-space:nowrap}.fzbox input[type=number]{width:56px;min-width:0;min-height:30px;padding:2px 5px;font-size:14px;text-align:right}.fztop{display:flex;justify-content:space-between;align-items:center;gap:6px}#fzt td.fzlab input[type=range]{width:100%;margin:2px 0 0}</style>
   <div style="max-width:760px"><div class="tablewrap"><table class="ph" id="fzt" style="min-width:520px"><thead><tr><th style="width:42%">RM million</th><th>Cautious</th><th>Expected</th><th>Strong</th></tr></thead><tbody>
 <tr class="grp"><td>Plan value, everything at net selling prices (RM million)</td><td class="num" id="fpv0"></td><td class="num" id="fpv1"></td><td class="num" id="fpv2"></td></tr>
@@ -288,14 +290,14 @@ td .pr{grid-template-columns:minmax(110px,1fr) 100px} h3{font:600 15px var(--dis
 <tr style="display:none"><td>Surplus as % of cost</td><td class="num" id="fpc0"></td><td class="num" id="fpc1"></td><td class="num" id="fpc2"></td></tr>
 <tr class="grp" style="display:none"><td>Landowner's share (<span id="fzpv">25</span>% of the surplus)</td><td class="num" id="lo0"></td><td class="num" id="lo1"></td><td class="num" id="lo2"></td></tr>
 </tbody></table></div></div>
-
+  
   <p class="src" id="fzcp"><b>Car parks, not yet costed.</b> About 6,190 bays are required in the architect's latest data. Their floor area is not part of the floor area above, and their cost is additional. It will be confirmed by the cost consultant.</p>
   <div class="callout" id="fzread"></div>
   <div class="callout" id="fzmsg"></div>
   <div class="fzh" style="display:none">Landowner's share of the surplus</div><div class="row" style="display:none;gap:12px"><input id="fzsh" type="range" min="0" max="100" step="5" value="25" aria-label="Share of the surplus"><b class="num" id="fzshout" style="min-width:170px"></b></div>
-
+  
   <div class="working">
-
+  
   <div class="tablewrap"><table class="ph" style="min-width:900px"><thead><tr><th>Case</th><th>Build cost RM psf</th><th>Value achieved %</th><th>Value RM m</th><th>Build cost RM m</th><th>Left before other costs RM m</th><th>Other costs RM m</th><th>Indicative surplus RM m</th><th>Each 10% of surplus RM m</th></tr></thead><tbody>
     <tr><td>Strong</td><td><span class="num" id="cbv"></span></td><td><span class="num" id="rbv"></span></td><td class="num" id="fv0"></td><td class="num" id="fc0"></td><td class="num" id="fe0"></td><td class="num" id="fo0"></td><td class="num" id="fs0"></td><td class="num" id="fx0"></td></tr>
     <tr><td>Expected</td><td><span class="num" id="cnv"></span></td><td><span class="num" id="rnv"></span></td><td class="num" id="fv1"></td><td class="num" id="fc1"></td><td class="num" id="fe1"></td><td class="num" id="fo1"></td><td class="num" id="fs1"></td><td class="num" id="fx1"></td></tr>
@@ -778,7 +780,7 @@ const FMTN=["ret_n","psf1_n","psf2_n","p_ret","p_off","p_hot","c_ret","c_off","c
 function fmtc(v){v=String(v).replace(/[^0-9.]/g,"");const p=v.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return p.length>1?p[0]+"."+p.slice(1).join(""):p[0];}
 FMTN.forEach(id=>{const e=$(id);e.type="text";e.inputMode="numeric";e.value=fmtc(e.value);});
 document.addEventListener("input",e=>{if(FMTN.includes(e.target.id)){const el=e.target,pos=el.selectionStart,before=el.value.length;el.value=fmtc(el.value);const np=Math.max(0,pos+(el.value.length-before));try{el.setSelectionRange(np,np);}catch(_){}}},true);
-$("dialreset").addEventListener("click",()=>{setVals({pr:8.48,pr_n:8.48,ret:297600,ret_n:297600,psf1:700,psf1_n:700,psf2:800,psf2_n:800,p_ret:1000,p_ret_r:1000,p_off:1000,p_off_r:1000,p_hot:1000,p_hot_r:1000,c_ret:845,c_ret_r:845,c_off:900,c_off_r:900,c_hot:950,c_hot_r:950});});
+$("dialreset").addEventListener("click",()=>{setVals({pr:8.48,pr_n:8.48,ret:297600,ret_n:297600,psf1:700,psf1_n:700,psf2:800,psf2_n:800,p_ret:1000,p_ret_r:1000,p_off:900,p_off_r:900,p_hot:900,p_hot_r:900,c_ret:845,c_ret_r:845,c_off:900,c_off_r:900,c_hot:950,c_hot_r:950});});
 $("fzoctog").addEventListener("click",()=>{const rows=document.querySelectorAll(".fzoc"),show=rows[0].style.display==="none";rows.forEach(r=>r.style.display=show?"":"none");$("fzoctog").textContent=show?"Hide":"Adjust";});
 $("fzreset").addEventListener("click",()=>{setVals({cb:300,cb_r:300,cn:320,cn_r:320,cw:340,cw_r:340,rb:100,rb_r:100,rn:90,rn_r:90,rw:80,rw_r:80,o1:6,o1_r:6,o2:3,o2_r:3,o3:7,o3_r:7,o4:5,o4_r:5,o5:2,o5_r:2,fzsh:25});});
 $("pall").addEventListener("click",()=>{for(let i=0;i<7;i++)$("pe"+i).checked=true;$("pe0").dispatchEvent(new Event("change",{bubbles:true}));});
@@ -786,7 +788,7 @@ $("pnone").addEventListener("click",()=>{for(let i=0;i<7;i++)$("pe"+i).checked=f
 $("retbtns").addEventListener("click",e=>{const n=e.target.dataset.ret;if(n)setVals({ret:n,ret_n:n});});
 $("load_latest").addEventListener("click",()=>loadRev(LATEST)); $("load09").addEventListener("click",()=>loadRev(REV09));
 $("reset").addEventListener("click",()=>{
-  loadRev(LATEST); const o={psf1:700,psf1_n:700,psf2:800,psf2_n:800,prem:0,cb:300,cb_r:300,cn:320,cn_r:320,cw:340,cw_r:340,rb:100,rb_r:100,rn:90,rn_r:90,rw:80,rw_r:80,o1:6,o1_r:6,o2:3,o2_r:3,o3:7,o3_r:7,o4:5,o4_r:5,o5:2,o5_r:2,ret_disc:15,fzsh:25,pp_ret:1150,pp_off:1100,pp_hot:1100,p_ret:1000,p_ret_r:1000,c_ret:845,c_ret_r:845,p_off:1000,p_off_r:1000,c_off:900,c_off_r:900,p_hot:1000,p_hot_r:1000,c_hot:950,c_hot_r:950};
+  loadRev(LATEST); const o={psf1:700,psf1_n:700,psf2:800,psf2_n:800,prem:0,cb:300,cb_r:300,cn:320,cn_r:320,cw:340,cw_r:340,rb:100,rb_r:100,rn:90,rn_r:90,rw:80,rw_r:80,o1:6,o1_r:6,o2:3,o2_r:3,o3:7,o3_r:7,o4:5,o4_r:5,o5:2,o5_r:2,ret_disc:15,fzsh:25,pp_ret:1150,pp_off:1100,pp_hot:1100,p_ret:1000,p_ret_r:1000,c_ret:845,c_ret_r:845,p_off:900,p_off_r:900,c_off:900,c_off_r:900,p_hot:900,p_hot_r:900,c_hot:950,c_hot_r:950};
   TYPES.forEach((t,i)=>{o["sz"+i]=t.size;o["sh"+i]=t.share;$("wk"+i).checked=t.wet;});
   setVals(o);});
 const PWH=1138828272553372; let unlocked=false;
