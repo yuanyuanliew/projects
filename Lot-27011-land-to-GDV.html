@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lot 27011 land to GDV (Copy)</title>
+<meta name="claude:search" content="An editable rule-of-thumb planning page for a mixed development: change plot ratio, shop space and prices and see homes, indicative value and cost scenarios. Simple presenter view and a full working view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one plan sheet, numbered steps top to bottom, a sticky ringgit strip always on screen. */
+:root{
+  --paper:#f3f5f4; --card:#ffffff; --ink:#1b2b33; --muted:#5b6b73; --line:#d5dcdc;
+  --accent:#1d6b57; --accent-soft:#dcefe8; --warn:#a8650b; --warn-soft:#faecd2; --bad:#a32d2d; --bad-soft:#f6dddd;
+  --bar1:#1d6b57; --bar2:#3f8fb0; --bar3:#7b8fa1; --bar4:#c28a2c;
+  --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#101a1f; --card:#17252c; --ink:#e6eeee; --muted:#9db0b6; --line:#2b3d45;
+  --accent:#4fb596; --accent-soft:#1a3a33; --warn:#e0a24a; --warn-soft:#3a2d14; --bad:#e58080; --bad-soft:#3d1f1f;
+  --bar1:#4fb596; --bar2:#6db4d4; --bar3:#8fa3b4; --bar4:#e0a24a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#101a1f; --card:#17252c; --ink:#e6eeee; --muted:#9db0b6; --line:#2b3d45;
+  --accent:#4fb596; --accent-soft:#1a3a33; --warn:#e0a24a; --warn-soft:#3a2d14; --bad:#e58080; --bad-soft:#3d1f1f;
+  --bar1:#4fb596; --bar2:#6db4d4; --bar3:#8fa3b4; --bar4:#e0a24a; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 64px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{padding:24px 0 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools label{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select,input[type=number],input[type=text],textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+input[type=number]{width:100%;font-family:var(--mono);font-size:17px;min-height:40px}
+textarea{width:100%;min-height:92px;resize:vertical;line-height:1.45}
+.notice{background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:4px;font-size:13px;margin:8px 0 16px}
+.strip{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 0;border-bottom:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.tile small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.tile b{font:500 26px var(--mono);font-variant-numeric:tabular-nums}
+.tile span{display:block;font-size:12px;color:var(--muted)}
+.tile.good b{color:var(--accent)} .tile.bad b{color:var(--bad)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+section>header{padding:0 0 10px;align-items:baseline}
+.step{font:500 12px var(--mono);color:var(--accent);margin-right:8px}
+.lead{color:var(--muted);margin:0 0 12px;max-width:70ch}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.field label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.field .hint{font-size:13px;color:var(--muted);margin-top:4px}
+input[type=range]{width:100%;height:30px;accent-color:var(--accent)}
+.row{display:flex;gap:8px;align-items:center}
+.row output{min-width:78px;text-align:right}
+.bar{display:flex;height:26px;border-radius:5px;overflow:hidden;background:var(--line);margin:6px 0}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.legend em{font-style:normal;display:inline-flex;gap:5px;align-items:center}
+.legend em:before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td input[type=number]{padding:4px 6px;min-width:70px}
+tfoot td{font-weight:600}
+.pill{display:inline-block;font-size:11px;border-radius:99px;padding:1px 8px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.cmp{display:grid;gap:10px;margin-top:6px}
+.cmp .line{display:grid;grid-template-columns:90px 1fr 110px;gap:10px;align-items:center;font-size:13px;position:relative}
+.cmp .track{position:relative;height:24px;background:var(--line);border-radius:4px;overflow:hidden;display:flex}
+.cmp .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.callout{background:var(--accent-soft);border-radius:6px;padding:10px 14px;margin-top:12px;font-size:14px}
+.callout.bad{background:var(--bad-soft)}
+ul.todo{margin:0;padding-left:18px;columns:2 300px}
+ul.todo li{margin-bottom:6px;break-inside:avoid}
+.src{font-size:12px;color:var(--muted);margin-top:10px}
+body.presenter .working{display:none}
+.rdbar{display:flex;height:44px;border-radius:8px;overflow:hidden;background:var(--line)}
+.rdbar i{display:block;height:100%;background:var(--accent)}
+.rdbar #rd_b{background:repeating-linear-gradient(135deg,var(--bar4) 0 10px,color-mix(in srgb,var(--bar4) 72%,#fff) 10px 20px)}
+.rdlab{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;margin:8px 0 16px;font-size:15px}
+.rdlab span{color:var(--muted)}.rdlab b{display:block;font:500 20px var(--mono);color:var(--ink)}
+.rdlab .r{text-align:right}@media (max-width:560px){.rdlab .r{text-align:left}}
+.rdl{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.rdl li{display:flex;gap:12px;background:var(--paper);border-radius:10px;padding:14px}
+.rdl svg{flex:none;width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.rdl b{font-size:17px}.rdl p{margin:2px 0 6px;font-size:15px}.rdl small{font-size:13px;color:var(--accent);font-weight:500}
+.rdl .mk{background:var(--warn-soft)}.rdl .mk svg{stroke:var(--warn)}.rdl .mk small{color:var(--warn)}
+.alnote{display:none;margin-left:8px;font:400 14px var(--body);color:var(--muted)}
+body.showal .alnote{display:inline}
+body.presenter #bridge .alnote{display:none}
+.tile .inc{color:var(--accent);font-weight:500}
+.altog{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border:1px solid var(--accent);border-radius:8px;background:var(--card);cursor:pointer;font-weight:500}
+.altog input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.altog.on{background:var(--accent-soft)}
+.altog:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#addland{border:2px dashed var(--accent)}
+#al_presets{flex-wrap:wrap;margin:6px 0 10px}
+#addland tr.pick td{background:var(--accent-soft);font-weight:600}
+input[type=range]{touch-action:pan-y}
+@media (max-width:760px){#fzt{min-width:0!important;display:block}#fzt thead{display:none}#fzt tbody{display:block}#fzt tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;padding:8px 0;border-bottom:1px solid var(--line)}#fzt tbody tr.grp{background:var(--paper);padding:8px 6px}#fzt tbody tr td{border:0;padding:2px 0;min-width:0;text-align:left}#fzt tbody tr td:first-child{grid-column:1/-1;padding-bottom:4px}#fzt tbody td:nth-child(2)::before{content:"Cautious"}#fzt tbody td:nth-child(3)::before{content:"Expected"}#fzt tbody td:nth-child(4)::before{content:"Strong"}#fzt tbody td:not(:first-child)::before{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-weight:500}#fzt tbody tr:has(.fzcell){grid-template-columns:1fr}#fzt tbody tr:has(.fzcell) td:not(:first-child){display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;padding:6px 0}#fzt .fzcell{align-items:stretch;gap:6px}#fzt .fzcell input[type=range]{width:100%;height:38px}#fzt .fzbox{align-self:flex-end}#fzt .fzbox input[type=number]{width:72px;min-height:38px}}
+@media (max-width:760px),(max-height:560px){.strip{position:static}.tile b{font-size:22px}.tile{padding:6px 10px}}
+body:not(.showgoal) .goalx{display:none}
+body:not(.showprem) .prem{display:none}
+body:not(.showmkt) .mkt,body:not(.showmkt) .mktcol{display:none}
+.presenter-only,.po,.po-li{display:none}
+body.presenter .po-li{display:list-item}
+body.presenter .po{display:inline}
+body.presenter .presenter-only{display:block}
+td .pr{grid-template-columns:minmax(110px,1fr) 100px} h3{font:600 15px var(--display);margin:18px 0 4px} table.ph td.sub{padding-left:22px;color:var(--muted)} table.ph tr.grp td{font-weight:600;background:var(--paper)} table.ph tfoot td{border-top:2px solid var(--ink)}
+.pr{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center}
+.refline{font-size:12px;color:var(--muted);margin-top:8px}
+
+.picgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.pic svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:8px;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.chip i{width:14px;height:14px;border-radius:3px;display:inline-block;background:var(--c)}
+.big{font:600 22px/1.3 var(--display);margin:0 0 12px;text-wrap:balance}
+.big b{color:var(--accent)}
+.gloss{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.gloss summary{cursor:pointer;font-weight:500}
+.gloss dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}
+.gloss dt{font-weight:600}.gloss dd{margin:0}
+.legend em{font-size:14px}
+.cmp .track{height:34px}
+.cmp .line{font-size:15px}
+
+.evid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.ecard{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ecard h3{margin:0;font:600 16px var(--display)}
+.ecard .fig{font:500 22px var(--mono)}
+.ecard .fig small{font-size:14px;color:var(--muted)}
+.ecard p{margin:0;font-size:14px}
+.ecard .srcs{font-size:13px;color:var(--muted);margin-top:auto}
+.ecard .srcs a{color:var(--accent)}
+.tag{display:inline-block;font:600 12px var(--body);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.tag.t1{background:#2f7d5b;color:#fff}.tag.t2{background:#c88a1a;color:#1a1204}.tag.t3{background:var(--line);color:var(--ink)}
+.ladder .ld-big{font:600 28px/1.25 var(--display);margin:0 0 6px;text-wrap:balance}.ladder .ld-big b{color:var(--accent);font-family:var(--mono);font-weight:500}
+.ladder .ld-sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.ladder .ld-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}.ladder .ld-bar i{display:block;height:100%}
+.ladder details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:12px}
+.ladder details>summary{cursor:pointer;font-weight:600}
+.rungs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px}
+.rung{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.rung small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.rung b{font:500 24px var(--mono)}
+.rung p{margin:0;font-size:14px}
+.wbar{display:inline-block;height:10px;border-radius:3px;background:var(--accent);vertical-align:middle}
+.ladder td.l{text-align:left}
+
+.pbar{position:relative;height:30px;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0}
+.pbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.pends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.pt td{vertical-align:top}
+.pt input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.pbtn{display:flex;gap:8px;margin:8px 0}
+@media (max-width:760px){.picgrid{grid-template-columns:1fr}.gloss dl{grid-template-columns:1fr}}
+@media (max-width:560px){h1{font-size:25px}.cmp .line{grid-template-columns:1fr}.cmp .line .num:last-child{text-align:left}}
+@media (prefers-reduced-motion:no-preference){.bar i,.cmp .track i{transition:width .25s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Lot 27011 Setiawangsa</h1>
+    <p>What could it be worth? Turn the dials and see.</p>
+  </div>
+  <div class="tools">
+    <label>View
+      <select id="view"><option value="presenter">Presenter (simple)</option><option value="working">Working (all inputs)</option></select>
+    </label>
+    <label>Size <select id="sz"><option value="normal">Normal</option><option value="large" selected>Large (TV)</option><option value="xl">Extra large</option></select></label>
+    <label>Lighting <select id="lt"><option value="light" selected>Light</option><option value="dark">Dark</option><option value="auto">Match computer</option></select></label>
+    <label class="working"><input type="checkbox" id="showmkt"> Show current market valuation (private)</label>
+    <label class="working"><input type="checkbox" id="showprem"> Show how a higher value is reached (private)</label>
+    <label class="working"><input type="checkbox" id="showgoal"> Show goal (private)</label>
+    <button id="reset" type="button" class="working">Reset to latest data</button>
+    <button id="copy" type="button">Copy summary</button>
+  </div>
+</header>
+<div class="notice"><b>Rule of thumb only, for discussion.</b> Many things can change these figures, including the final design and components, construction cost, approvals, financing and the market. See the important notes at the end.</div>
+
+<details class="gloss"><summary>Abbreviations and terms</summary><dl>
+<dt>Plot ratio</dt><dd>How many times the size of the land we are allowed to build in total floor area.</dd>
+<dt>Built area (GFA)</dt><dd>All the floor area, including lifts, corridors and walls.</dd>
+<dt>Sellable area (NFA)</dt><dd>The part of the floor area that can be sold or rented.</dd>
+<dt>psf</dt><dd>Price for one square foot.</dd>
+<dt>Plan value (GDV)</dt><dd>The total money from selling and renting everything, at the net selling prices and values in this plan.</dd>
+<dt class="working">Market valuation</dt><dd class="working">The same total, using what recent sales and rents support today.</dd>
+<dt>Bonus area</dt><dd>Extra floor area that may be allowed, subject to approval.</dd>
+</dl></details>
+<div class="notice"><b>Scope of this document.</b> ONZ Properties' part is the gross development value (GDV): the value of what is built. <span class="po">Design, approvals, construction cost and valuation are for the respective consultants to confirm.</span><span class="working">All other parts, including the construction cost, the other development costs, the car parks and what is left after costs, are <b>illustrations only</b>. They fall outside ONZ Properties' scope of work, have not been confirmed by any consultant, and will be firmed up as the design, cost, valuation, legal and financial consultants report. Please do not rely on them.</span></div>
+<div class="strip"><div class="tiles" id="tiles"></div></div>
+
+<section id="evidence" class="mkt">
+  <header><h2>Where the current market valuation comes from</h2></header>
+  <p class="lead">Each line shows the reference we used and where it comes from. A valuer's report will replace these rule-of-thumb references.</p>
+  <div class="evid">
+    <div class="ecard"><h3>Shops</h3><span class="tag t1">Checked against public reports</span>
+      <div class="fig"><span id="ev_ret">RM845</span> <small>psf used</small></div>
+      <p>A fully let shopping mall in the same corridor was sold in 2026 for RM435 million. It has 514,777 sq ft of lettable area and was 99.89% let in February 2026. That is about RM845 psf. The buyer reported a yield of 7.2%.</p>
+      <div class="srcs">Sources: <a href="https://theedgemalaysia.com/node/801489" target="_blank" rel="noopener">The Edge, 27 Apr 2026</a>, <a href="https://theedgemalaysia.com/node/819941" target="_blank" rel="noopener">The Edge, 30 Sep 2026</a>, <a href="https://www.thestar.com.my/business/business-news/2026/10/05/kip-reit-to-get-from-net-property-income-of-mall" target="_blank" rel="noopener">The Star, 5 Oct 2026</a>. The psf is our own division of price by area.</div></div>
+    <div class="ecard"><h3>Homes</h3><span class="tag t2">Cross-checked with nearby asking prices</span>
+      <div class="fig"><span id="ev_h">RM700 and RM800</span> <small>psf used</small></div>
+      <p>A completed project in the same area (finished in 2022) has homes of 714 to 772 sq ft listed at RM815 to RM1,101 psf. Its 16 listings in December 2026 range from RM778 to RM1,391 psf. Our Phase 1 and Phase 2 prices are set below that, so the main two-bedroom home (about <span id="ev_tk">RM512,000</span>) stays within reach of family buyers.</p>
+      <div class="srcs">Source: <a href="https://www.propertyguru.com.my/property-for-sale/at-datum-jelatek-residence-18171" target="_blank" rel="noopener">PropertyGuru listings, 21 Dec 2026</a>. These are asking prices, not sale prices, and the page shows no recorded sales.</div></div>
+    <div class="ecard"><h3>Offices</h3><span class="tag t2">Cross-checked with comparable sales</span>
+      <div class="fig"><span id="ev_off">RM900</span> <small>psf used</small></div>
+      <p>Office units in an established business district in Kuala Lumpur sold at about RM1,094 psf (Jan 2025) and RM1,148 psf (Feb 2026). We use <span id="ev_offd">20%</span> less for this location, until a tenant signs or a valuer reports.</p>
+      <div class="srcs">Source: <a href="https://www.edgeprop.my/content/1916510/kl-eco-city-kuala-lumpur-office-sold-rm119m-done-deal" target="_blank" rel="noopener">EdgeProp, 25 Jun 2026</a>. Small strata units, so only a guide.</div></div>
+    <div class="ecard"><h3>Hotel</h3><span class="tag t2">Cross-checked with a broker range</span>
+      <div class="fig"><span id="ev_hot">RM950</span> <small>psf used</small></div>
+      <p>A four-star hotel in Kuala Lumpur was reported sold at RM548,000 per room (310 rooms, RM170 million). A broker puts four-star hotels at RM500,000 to RM600,000 per room. At those rates our hotel value of <span id="ev_hv">RM107m</span> matches about <span id="ev_hr">180 to 215</span> rooms.</p>
+      <div class="srcs">Source: <a href="https://theedgemalaysia.com/node/744665" target="_blank" rel="noopener">The Edge Weekly, 17 to 23 Feb 2025</a>. The sale date is not stated. The room count comes from the final design.</div></div>
+  </div>
+</section>
+
+<section id="pic" class="pic">
+  <header><h2><span class="step">1</span>The picture</h2><button type="button" id="al_quick" aria-pressed="false">Include the additional land</button></header>
+  <p class="lead">An illustration only, not a design. Towers are homes. The low block is shops, with offices and a hotel above. Change the dials below and watch it change.</p>
+  <div class="picgrid">
+    <div><svg id="skyline" viewBox="0 0 760 330" role="img" aria-label="Sketch of the towers for each phase"></svg><div class="chips" id="chips"></div></div>
+  </div>
+</section>
+
+<section id="road">
+  <header><h2>How the commercial reaches <span id="rd_p"></span></h2></header>
+  <p class="big" id="rd_big"></p>
+  <div class="rdbar" id="rd_bar" role="img" aria-label="Bar from the starting price value to the value with the six elements in place"><i id="rd_a"></i><i id="rd_b"></i></div>
+  <div class="rdlab" id="rd_lab"></div>
+  <ul class="rdl"><li class=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v14H5zM3 13l3-8h20l3 8M12 27v-8h8v8"/></svg><div><b>Anchors signed</b><p>A grocer, a main office tenant and a hotel operator, signed early.</p><small>For the project team to secure</small></div></li><li class=""><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3"/><path d="M3 27c0-6 3-9 8-9s8 3 8 9M20 18c5-1 9 2 9 8"/></svg><div><b>A retail team</b><p>A clear concept, with people who lease the shops and run the centre long term.</p><small>For the project team to secure</small></div></li><li class=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 28V14l7-6 7 6v14zM17 28V6h12v22M21 11h4M21 16h4M21 21h4M8 28v-7h4v7"/></svg><div><b>A living neighbourhood</b><p>Homes, offices and hotel occupied, with F&amp;B, clinic, childcare and daily needs.</p><small>For the project team to secure</small></div></li><li class=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28s-9-9-9-16a9 9 0 0 1 18 0c0 7-9 16-9 16z"/><circle cx="16" cy="12" r="3.5"/></svg><div><b>Easy to reach</b><p>A covered walk to the station, clear entrances and enough parking.</p><small>For the project team to secure</small></div></li><li class=""><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7zM11 15l4 4 7-8"/></svg><div><b>Quality and delivery</b><p>An experienced team, funding in place and certified build quality.</p><small>For the project team to secure</small></div></li><li class="mk"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24l8-9 6 5 11-13M21 7h7v7"/></svg><div><b>The market cycle</b><p>A strong market when we launch, with outside and foreign demand.</p><small>The market decides</small></div></li></ul>
+  <p class="src">These are planning values, not a valuation or a promise. If some of the six are not ready, the price per sq ft will be lower.</p>
+</section>
+
+<section id="mall">
+  <header><h2>Option: a 150,000 sq ft community mall</h2><button type="button" id="ml_btn" aria-pressed="false"></button></header>
+  <p class="big" id="ml_big"></p>
+  <ul class="rdl"><li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3"/><path d="M3 27c0-6 3-9 8-9s8 3 8 9M20 18c5-1 9 2 9 8"/></svg><div><b>Sized for the people here</b><p><span id="ml_c1"></span></p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h4l3 15h15l3-11H9"/><circle cx="12" cy="26" r="2"/><circle cx="23" cy="26" r="2"/></svg><div><b>A grocer and daily needs</b><p>A 20,000 to 30,000 sq ft grocer, then F&amp;B, clinic, pharmacy, laundry, childcare and gym.</p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V9h10v19M14 28V4h14v24M8 14h2M8 19h2M8 24h2M19 9h4M19 14h4M19 19h4M19 24h4"/></svg><div><b>Offices and hotel above</b><p>The space given back adds offices and hotel. Their people eat and shop downstairs.</p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V16M16 4c-6 0-9 4-9 7s3 5 9 5 9-2 9-5-3-7-9-7zM6 28h20"/></svg><div><b>A place to gather</b><p>An open plaza and a food street for families, evenings and weekends.</p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22v14H5zM3 13l3-8h20l3 8M12 27v-8h8v8"/></svg><div><b>Easier to fill</b><p>Fewer shops to lease, so the place can look busy from early on.</p></div></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28h7V18H4zM12.500 28h7V12h-7zM21 28h7V5h-7z"/></svg><div><b>Grows with the crowd</b><p>Open 100,000 sq ft first. Add the next 50,000 as the offices, hotel and neighbours fill it.</p></div></li></ul>
+  <div class="tablewrap" style="margin-top:16px"><table class="ph" style="min-width:300px"><thead><tr><th>Item</th><th>Plan now</th><th>Community mall</th></tr></thead><tbody id="ml_t"></tbody></table></div>
+  <p class="src">Planning estimates: 3 people per home and 7.5 sq ft of shops per person. The space given back goes to the offices and hotel in proportion to their size, and the additional land adds no shops. The commercial price stays the same in both, and still needs the six elements above. A retail specialist should confirm the size, tenants and rents.</p>
+</section>
+
+<section id="lev">
+  <header><h2><span class="step">2</span>Turn the dials</h2><button type="button" id="dialreset">Reset to default</button></header>
+  <p class="lead">Drag a dial or type a number. The land is fixed, so more shops means fewer homes.</p>
+  <div class="grid">
+    <div class="field working"><label for="pr_n">How much can we build? (plot ratio)</label>
+      <div class="pr"><input id="pr" type="range" min="6" max="10" step="0.01" value="8.48" aria-label="Plot ratio slider"><input id="pr_n" type="number" step="0.01" value="8.48"></div>
+      <div class="hint" id="pr_h"></div><div class="hint" id="pr_t"></div></div>
+    <div class="field"><label for="ret_n">How much shop space? (sq ft)</label>
+      <div class="pr"><input id="ret" type="range" min="40000" max="400000" step="1" value="297600" aria-label="Retail slider"><input id="ret_n" type="number" step="1000" value="297600"></div>
+      <div class="row" style="margin-top:6px;flex-wrap:wrap" id="retbtns"></div>
+      <div class="hint" id="ret_h"></div></div>
+    <div class="field"><label for="psf1_n">Phase 1 home price (RM per sq ft)</label>
+      <div class="pr"><input id="psf1" type="range" min="500" max="1100" step="5" value="700" aria-label="Phase 1 price slider"><input id="psf1_n" type="number" step="5" value="700"></div>
+      <div class="hint" id="psf1_h"></div></div>
+    <div class="field"><label for="psf2_n">Phase 2 home price (RM per sq ft)</label>
+      <div class="pr"><input id="psf2" type="range" min="500" max="1100" step="5" value="800" aria-label="Phase 2 price slider"><input id="psf2_n" type="number" step="5" value="800"></div>
+      <div class="hint" id="psf2_h"></div></div>
+  </div>
+  <h3>What are the shops, offices and hotel worth per sq ft?</h3>
+  <p class="lead" style="margin-bottom:8px">Plan is the value we use for each space.<span class="mkt"> Current market valuation is what recent sales and rents support today.</span> Drag or type, and the totals below follow.</p>
+  <div class="tablewrap"><table class="ph" style="min-width:600px"><thead><tr><th>Item</th><th>Plan RM psf</th><th class="mktcol">Current market valuation RM psf</th></tr></thead><tbody><tr><td>Retail</td><td><div class="pr"><input id="p_ret_r" type="range" min="500" max="1700" step="5" value="1200" aria-label="Retail plan value slider"><input id="p_ret" type="number" step="10" value="1200"></div></td><td class="mktcol"><div class="pr"><input id="c_ret_r" type="range" min="500" max="1700" step="5" value="845" aria-label="Retail market valuation slider"><input id="c_ret" type="number" step="10" value="845"></div></td></tr><tr><td>Office</td><td><div class="pr"><input id="p_off_r" type="range" min="500" max="1500" step="5" value="1200" aria-label="Office plan value slider"><input id="p_off" type="number" step="10" value="1200"></div></td><td class="mktcol"><div class="pr"><input id="c_off_r" type="range" min="500" max="1500" step="5" value="900" aria-label="Office market valuation slider"><input id="c_off" type="number" step="10" value="900"></div></td></tr><tr><td>Hotel</td><td><div class="pr"><input id="p_hot_r" type="range" min="500" max="1500" step="5" value="1200" aria-label="Hotel plan value slider"><input id="p_hot" type="number" step="10" value="1200"></div></td><td class="mktcol"><div class="pr"><input id="c_hot_r" type="range" min="500" max="1500" step="5" value="950" aria-label="Hotel market valuation slider"><input id="c_hot" type="number" step="10" value="950"></div></td></tr></tbody></table></div>
+  <p class="src">Shop, office and hotel values are plan assumptions for when the six elements above are in place. They stay placeholders until a valuer reports and tenants and operators are signed.<span class="mkt"> Market valuation figures are rule-of-thumb values for discussion and will change with the market.</span></p>
+</section>
+
+<section id="bridge">
+  <header><h2><span class="step">3</span>What is it all worth?<span class="alnote">(main site only)</span></h2></header>
+  <p class="lead">The value if everything is let and sold at the plan's prices, with the six elements in place.<span class="mkt"> The second is the current market valuation. It rises as signed evidence is added: tenants, operators and approvals.</span></p>
+  <p class="big" id="bigline"></p>
+  <div class="cmp" id="cmp"></div>
+  <div class="tablewrap mkt" style="margin-top:12px"><table class="ph" style="min-width:560px"><thead><tr><th>Step</th><th>What we put in place</th><th>RM m</th><th>Running RM m</th></tr></thead><tbody id="routebody"></tbody></table></div>
+  <div class="callout" id="gapnote"></div>
+  <p class="src mkt" id="bridgesrc"></p>
+</section>
+
+<section id="premium" class="prem working">
+  <header><h2>What lifts the value higher</h2></header>
+  <p class="lead">A higher value is achievable, provided we deliver these elements. Tick each one to see what it adds. Each is a milestone that a valuer and a bank will look for.</p>
+  <p class="big" id="pbig"></p>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="pends"><span id="pstart"></span><span id="pend"></span></div>
+  <div class="pbtn"><button type="button" id="pall">Tick all</button><button type="button" id="pnone">Clear</button></div>
+  <div class="tablewrap"><table class="ph pt" style="min-width:680px"><thead><tr><th></th><th style="text-align:left">Element</th><th>Adds RM m</th><th style="text-align:left">What a valuer or bank sees</th><th style="text-align:left">When</th></tr></thead><tbody><tr><td><input type="checkbox" id="pe0" aria-label="Signed anchors and operators"></td><td style="text-align:left"><b>Signed anchors and operators</b></td><td class="num" id="pa0"></td><td style="text-align:left">Agreements to lease, hotel management agreement</td><td style="text-align:left">Letters of intent in months. Leases before or during construction.</td></tr><tr><td><input type="checkbox" id="pe1" aria-label="Delivery team and track record"></td><td style="text-align:left"><b>Delivery team and track record</b></td><td class="num" id="pa1"></td><td style="text-align:left">Appointment letters, completed-projects record of the team, performance bond</td><td style="text-align:left">Before launch.</td></tr><tr><td><input type="checkbox" id="pe2" aria-label="Certified build quality"></td><td style="text-align:left"><b>Certified build quality</b></td><td class="num" id="pa2"></td><td style="text-align:left">Provisional green certificate, quality clause in the main contract</td><td style="text-align:left">6 to 9 months to the provisional certificate.</td></tr><tr><td><input type="checkbox" id="pe3" aria-label="A working neighbourhood"></td><td style="text-align:left"><b>A working neighbourhood</b></td><td class="num" id="pa3"></td><td style="text-align:left">School, clinic and grocer operator agreements, phasing plan</td><td style="text-align:left">Builds over 3 to 5 years.</td></tr><tr><td><input type="checkbox" id="pe4" aria-label="Funding and phased launches"></td><td style="text-align:left"><b>Funding and phased launches</b></td><td class="num" id="pa4"></td><td style="text-align:left">Bank letters, end-financing letters</td><td style="text-align:left">Before the first launch.</td></tr><tr><td><input type="checkbox" id="pe5" aria-label="Self-sustaining design"></td><td style="text-align:left"><b>Self-sustaining design</b></td><td class="num" id="pa5"></td><td style="text-align:left">Energy model, operator agreement</td><td style="text-align:left">At design stage.</td></tr><tr><td><input type="checkbox" id="pe6" aria-label="Easy access"></td><td style="text-align:left"><b>Easy access</b></td><td class="num" id="pa6"></td><td style="text-align:left">Walkway consent and traffic clearance for the access we already have</td><td style="text-align:left">12 to 24 months.</td></tr>
+    <tr class="grp"><td></td><td style="text-align:left"><b>Value with the ticked elements</b></td><td class="num" id="pv"></td><td colspan="2"></td></tr></tbody></table></div>
+  <div class="field" style="margin-top:10px"><label>Value per sq ft when all elements are delivered (RM)</label>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><label>Shops <input id="pp_ret" type="number" step="10" value="1150" style="width:100px"></label><label>Offices <input id="pp_off" type="number" step="10" value="1100" style="width:100px"></label><label>Hotel <input id="pp_hot" type="number" step="10" value="1100" style="width:100px"></label></div></div>
+  <p class="src">All amounts are planning estimates, not valuations. Each element adds its value only when it is signed or delivered. Delivering these elements carries a cost, which the cost consultant must confirm.</p>
+</section>
+
+<section id="feas" class="working">
+  <header><h2><span class="step">4</span>An illustration of what could be left after costs<span class="alnote">(main site only)</span></h2><button type="button" id="fzreset">Reset to default</button></header>
+  <div class="notice"><b>Illustration only, outside ONZ's scope.</b> The costs below are placeholders to show the structure of a feasibility study. They are not confirmed, and ONZ Properties does not stand behind them. Only the GDV above comes from our part.</div>
+  <p class="lead">A rule-of-thumb appraisal in the usual form: value, less costs, equals what is left before land and the developer's return. Three cases are shown side by side. It is not a feasibility study.</p>
+  <style>.fzc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;flex:1;min-width:150px;min-height:0;cursor:pointer}.fzc.on{border:2px solid var(--accent);padding:11px 13px}.fzc small{display:block;color:var(--muted);font-size:13px}.fzc b{display:block;font:500 22px var(--mono)}.fzseg{height:46px;display:flex;border-radius:8px;overflow:hidden;margin:8px 0 6px}.fzseg div{display:flex;align-items:center;justify-content:center;font:500 13px var(--mono);overflow:hidden}.fzlab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.fzscale{position:relative;height:30px;margin:30px 0 6px;background:var(--line);border-radius:6px}.fzband{position:absolute;top:0;height:30px;background:var(--accent-soft);border-left:2px solid var(--accent);border-right:2px solid var(--accent)}.fzmk{position:absolute;top:-6px;width:3px;height:42px;border-radius:2px}.fzmkl{position:absolute;font-size:12px;transform:translateX(-50%);white-space:nowrap}.fzh{font-size:13px;color:var(--muted);margin:16px 0 2px}</style>
+  
+  
+  
+  
+  <style>#fzt th,#fzt td{padding:6px 6px}#fzt td.fzlab{text-align:left}.fzcell{display:flex;flex-direction:column;align-items:center;gap:3px}.fzcell input[type=range]{width:92%;margin:0}.fzbox{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--muted);white-space:nowrap}.fzbox input[type=number]{width:56px;min-width:0;min-height:30px;padding:2px 5px;font-size:14px;text-align:right}.fztop{display:flex;justify-content:space-between;align-items:center;gap:6px}#fzt td.fzlab input[type=range]{width:100%;margin:2px 0 0}</style>
+  <div style="max-width:760px"><div class="tablewrap"><table class="ph" id="fzt" style="min-width:520px"><thead><tr><th style="width:42%">RM million</th><th>Cautious</th><th>Expected</th><th>Strong</th></tr></thead><tbody>
+<tr class="grp"><td>Plan value, everything at net selling prices (RM million)</td><td class="num" id="fpv0"></td><td class="num" id="fpv1"></td><td class="num" id="fpv2"></td></tr>
+<tr><td>Share of plan value achieved</td><td><div class="fzcell"><input id="rw_r" type="range" min="70" max="100" step="5" value="80" aria-label="Cautious value achieved slider"><span class="fzbox">(<input id="rw" type="number" step="1" value="80" aria-label="Cautious value achieved">%)</span><span id="fa0" hidden></span></div></td><td><div class="fzcell"><input id="rn_r" type="range" min="70" max="100" step="5" value="90" aria-label="Expected value achieved slider"><span class="fzbox">(<input id="rn" type="number" step="1" value="90" aria-label="Expected value achieved">%)</span><span id="fa1" hidden></span></div></td><td><div class="fzcell"><input id="rb_r" type="range" min="70" max="100" step="5" value="100" aria-label="Strong value achieved slider"><span class="fzbox">(<input id="rb" type="number" step="1" value="100" aria-label="Strong value achieved">%)</span><span id="fa2" hidden></span></div></td></tr>
+<tr class="grp"><td>GDV counted in this case (RM million)</td><td class="num" id="fg0"></td><td class="num" id="fg1"></td><td class="num" id="fg2"></td></tr>
+<tr><td>Build cost per sq ft of floor area</td><td><div class="fzcell"><input id="cw_r" type="range" min="250" max="700" step="10" value="340" aria-label="Cautious build cost slider"><span class="fzbox">(RM<input id="cw" type="number" step="10" value="340" aria-label="Cautious build cost">psf)</span></div></td><td><div class="fzcell"><input id="cn_r" type="range" min="250" max="700" step="10" value="320" aria-label="Expected build cost slider"><span class="fzbox">(RM<input id="cn" type="number" step="10" value="320" aria-label="Expected build cost">psf)</span></div></td><td><div class="fzcell"><input id="cb_r" type="range" min="250" max="700" step="10" value="300" aria-label="Strong build cost slider"><span class="fzbox">(RM<input id="cb" type="number" step="10" value="300" aria-label="Strong build cost">psf)</span></div></td></tr>
+<tr><td>Construction cost</td><td class="num" id="fk0"></td><td class="num" id="fk1"></td><td class="num" id="fk2"></td></tr>
+<tr><td>Other development costs (<span id="fzocp"></span> of GDV) <button type="button" id="fzoctog" style="margin-left:8px;min-height:0;padding:2px 10px;font-size:13px">Adjust</button></td><td class="num" id="fy0"></td><td class="num" id="fy1"></td><td class="num" id="fy2"></td></tr>
+<tr class="fzoc" style="display:none"><td class="fzlab"><div class="fztop"><span>Professional fees</span><span class="fzbox">(<input id="o1" type="number" step="0.5" value="6" aria-label="Professional fees percent">% of GDV)</span></div><input id="o1_r" type="range" min="0" max="10" step="0.5" value="6" aria-label="Professional fees slider"></td><td class="num" id="fq0_0"></td><td class="num" id="fq0_1"></td><td class="num" id="fq0_2"></td></tr>
+<tr class="fzoc" style="display:none"><td class="fzlab"><div class="fztop"><span>Authority and infrastructure charges</span><span class="fzbox">(<input id="o2" type="number" step="0.5" value="3" aria-label="Authority charges percent">% of GDV)</span></div><input id="o2_r" type="range" min="0" max="10" step="0.5" value="3" aria-label="Authority charges slider"></td><td class="num" id="fq1_0"></td><td class="num" id="fq1_1"></td><td class="num" id="fq1_2"></td></tr>
+<tr class="fzoc" style="display:none"><td class="fzlab"><div class="fztop"><span>Marketing and sales commission</span><span class="fzbox">(<input id="o3" type="number" step="0.5" value="7" aria-label="Marketing and sales percent">% of GDV)</span></div><input id="o3_r" type="range" min="0" max="12" step="0.5" value="7" aria-label="Marketing and sales slider"></td><td class="num" id="fq2_0"></td><td class="num" id="fq2_1"></td><td class="num" id="fq2_2"></td></tr>
+<tr class="fzoc" style="display:none"><td class="fzlab"><div class="fztop"><span>Financing</span><span class="fzbox">(<input id="o4" type="number" step="0.5" value="5" aria-label="Financing percent">% of GDV)</span></div><input id="o4_r" type="range" min="0" max="12" step="0.5" value="5" aria-label="Financing slider"></td><td class="num" id="fq3_0"></td><td class="num" id="fq3_1"></td><td class="num" id="fq3_2"></td></tr>
+<tr class="fzoc" style="display:none"><td class="fzlab"><div class="fztop"><span>Contingency</span><span class="fzbox">(<input id="o5" type="number" step="0.5" value="2" aria-label="Contingency percent">% of GDV)</span></div><input id="o5_r" type="range" min="0" max="8" step="0.5" value="2" aria-label="Contingency slider"></td><td class="num" id="fq4_0"></td><td class="num" id="fq4_1"></td><td class="num" id="fq4_2"></td></tr>
+<tr class="grp"><td>Total cost to build and sell</td><td class="num" id="ft0"></td><td class="num" id="ft1"></td><td class="num" id="ft2"></td></tr>
+<tr class="grp"><td>Left before land and the developer's return</td><td class="num" id="fsu0"></td><td class="num" id="fsu1"></td><td class="num" id="fsu2"></td></tr>
+<tr><td>As % of GDV</td><td class="num" id="fpg0"></td><td class="num" id="fpg1"></td><td class="num" id="fpg2"></td></tr>
+<tr style="display:none"><td>Surplus as % of cost</td><td class="num" id="fpc0"></td><td class="num" id="fpc1"></td><td class="num" id="fpc2"></td></tr>
+<tr class="grp" style="display:none"><td>Landowner's share (<span id="fzpv">25</span>% of the surplus)</td><td class="num" id="lo0"></td><td class="num" id="lo1"></td><td class="num" id="lo2"></td></tr>
+</tbody></table></div></div>
+  
+  <p class="src" id="fzcp" style="display:none"></p>
+  <div class="callout" id="fzread"></div>
+  <div class="callout" id="fzmsg"></div>
+  <div class="fzh" style="display:none">Landowner's share of the surplus</div><div class="row" style="display:none;gap:12px"><input id="fzsh" type="range" min="0" max="100" step="5" value="25" aria-label="Share of the surplus"><b class="num" id="fzshout" style="min-width:170px"></b></div>
+  
+  <div class="working">
+  
+  <div class="tablewrap"><table class="ph" style="min-width:900px"><thead><tr><th>Case</th><th>Build cost RM psf</th><th>Value achieved %</th><th>Value RM m</th><th>Build cost RM m</th><th>Left before other costs RM m</th><th>Other costs RM m</th><th>Indicative surplus RM m</th><th>Each 10% of surplus RM m</th></tr></thead><tbody>
+    <tr><td>Strong</td><td><span class="num" id="cbv"></span></td><td><span class="num" id="rbv"></span></td><td class="num" id="fv0"></td><td class="num" id="fc0"></td><td class="num" id="fe0"></td><td class="num" id="fo0"></td><td class="num" id="fs0"></td><td class="num" id="fx0"></td></tr>
+    <tr><td>Expected</td><td><span class="num" id="cnv"></span></td><td><span class="num" id="rnv"></span></td><td class="num" id="fv1"></td><td class="num" id="fc1"></td><td class="num" id="fe1"></td><td class="num" id="fo1"></td><td class="num" id="fs1"></td><td class="num" id="fx1"></td></tr>
+    <tr><td>Cautious</td><td><span class="num" id="cwv"></span></td><td><span class="num" id="rwv"></span></td><td class="num" id="fv2"></td><td class="num" id="fc2"></td><td class="num" id="fe2"></td><td class="num" id="fo2"></td><td class="num" id="fs2"></td><td class="num" id="fx2"></td></tr>
+  </tbody></table></div>
+  </div>
+  <p class="src"><b>The final costs are yet to be confirmed.</b> Build and other costs are placeholders until the relevant consultants (design, cost, valuation, legal and financial) report and the contributions of each party are agreed. Value is the plan value times the share achieved. Build cost is the cost per sq ft times the total floor area. Other costs are percentage allowances for professional fees, authority and infrastructure charges, marketing and sales commission, financing and contingency, not quotes. Financing is a simple allowance: the actual cost depends on the loan and the time taken. Taxes and land are not included. What is left is before the value of the land and any split between the parties, and is not a promise of earnings.</p>
+</section>
+
+<section id="phases">
+  <header><h2><span class="step" id="st5">5</span>Phase by phase<span class="alnote">(main site only)</span></h2></header>
+  <p class="lead">Built area (GFA) is all the floor area. Sellable area (NFA) is what can be sold or rented. Figures are rounded, so totals may differ slightly.</p>
+  <div class="tablewrap"><table class="ph"><thead><tr><th>Phase</th><th>Built area sq ft</th><th>Sellable area sq ft</th><th>Homes</th><th>Plan RM m</th><th class="mktcol">Market valuation RM m</th></tr></thead>
+  <tbody id="phbody"></tbody><tfoot id="phfoot"></tfoot></table></div>
+  <h3>Indicative home prices by size</h3>
+  <p class="lead" style="margin-bottom:8px"><span class="presenter-only">Net selling prices at the plan's price per square foot of sellable area.</span><span class="working">Net is the price we plan to receive. Gross is the price put on top of it, before rebates and discounts. Both are per square foot of sellable area. Gross is the net price divided by what is left after the rebate, so at 10% it is net divided by 90%. This applies to homes, shops, offices and the hotel.</span></p>
+  <div class="field working" style="max-width:240px;margin-bottom:8px"><label for="gross_up">Rebates and discounts off the gross price (%)</label><input id="gross_up" type="number" step="1" value="10"></div>
+  <div class="tablewrap"><table class="ph" style="min-width:520px"><thead><tr><th>Home size</th><th>Phase 1 net RM</th><th class="working">Phase 1 gross RM</th><th>Phase 2 net RM</th><th class="working">Phase 2 gross RM</th></tr></thead>
+  <tbody id="sizebody"></tbody><tfoot id="sizefoot"></tfoot></table></div>
+  <div class="callout working" id="grossnote"></div>
+  <div class="callout" id="gfanote"></div>
+  </section>
+
+<section id="addland">
+  <header><h2><span class="step" id="st5a">5A</span>With the additional land</h2><label class="altog" id="al_lab"><input type="checkbox" id="al_on" checked> Include the additional land</label></header>
+  <p class="lead" id="al_lead">Switch this on to see the plan with the additional land included.</p>
+  <div id="al_body" hidden>
+    <div class="grid">
+      <div class="field"><label for="al_area">Additional land (sq ft)</label><input id="al_area" type="number" step="100" value="23000"><div class="hint num" id="al_ac"></div></div>
+      <div class="field working"><label for="al_pr">Plot ratio for this land</label><input id="al_pr" type="number" step="0.01" value="8.48"><div class="hint" id="al_prh"></div>
+        <div class="row" style="flex-wrap:wrap;margin-top:6px"><button type="button" id="al_same">Same as main site</button></div></div>
+    </div>
+    <p class="big" id="al_big" style="margin-top:14px"></p><p class="lead" id="al_basis"></p>
+    <div class="tablewrap"><table class="ph" style="min-width:480px"><thead><tr><th>Item</th><th>Main site</th><th>Additional land</th><th>Together</th></tr></thead><tbody id="al_ba"></tbody></table></div>
+    <details class="gloss working" style="margin-top:14px" id="al_more"><summary>See where the added floor area goes, and other choices</summary>
+    <h3>Where does the added floor area go?</h3>
+    <div class="row" id="al_presets"></div>
+    <div class="tablewrap"><table class="ph" style="min-width:600px"><thead><tr><th>Goes to</th><th>Share %</th><th>Built area sq ft</th><th>Sellable area sq ft</th><th>Homes</th><th>Adds RM m</th><th class="mktcol">Market valuation RM m</th></tr></thead><tbody id="al_rows"></tbody><tfoot id="al_foot"></tfoot></table></div>
+    <h3>Every choice side by side</h3>
+    <div class="tablewrap"><table class="ph" style="min-width:560px"><thead><tr><th>Goes to</th><th>Homes</th><th>Adds RM m</th><th class="mktcol">Market valuation RM m</th><th>New net GDV RM m</th><th class="goalx">Against goal RM m</th></tr></thead><tbody id="al_cmp"></tbody></table></div>
+    </details>
+    <p class="src">Uses the same prices and unit mix as the rest of this page, with <span id="al_eff"></span>% of the built area counted as sellable. All areas and values on this page are working figures, subject to the final design and approvals.</p>
+  </div>
+</section>
+
+<section id="why" class="mkt">
+  <header><h2><span class="step">6</span>Why the two numbers differ, and how signed evidence closes it</h2></header>
+  <div class="callout" style="margin:0 0 12px">The plan assumes every space is let and sold at the plan's values. Today the market valuation reflects comparable buildings that are already built and let, and no tenant or operator is signed yet. Each signed agreement adds evidence that a bank or valuer can count. Signed evidence closes a large share of the gap, and the balance follows with rents and market growth over time.</div>
+  <div class="tablewrap"><table class="ph" style="min-width:680px"><thead><tr><th>Item</th><th>Plan assumes</th><th>Current market valuation assumes</th><th>Gap RM m</th><th>How we close it</th></tr></thead><tbody id="whybody"></tbody></table></div>
+  <div class="callout" id="whynote"></div>
+</section>
+
+<section id="ladder" class="mkt ladder" hidden>
+  <header><h2><span class="step">7</span>The value ladder: from today's value to the plan value</h2></header>
+  <p class="ld-big" id="ld_big"></p>
+  <p class="ld-sub" id="ld_sub"></p>
+  <div class="ld-bar" id="ld_bar" role="img" aria-label="Bar from today's market valuation to the plan value"></div>
+  <div class="legend" id="ld_leg"></div>
+  <details id="ld_d2"><summary>What lifts it higher</summary>
+    <div class="rungs" id="ld_rungs"></div>
+    <p class="src">Each rung needs signed evidence before a bank or valuer counts it. The step from the second rung to the plan value follows with rents and market growth over time, tracked through signed leases and valuations at completion.</p>
+  </details>
+  <details id="ld_d3"><summary>The elements we put in place, and their weight</summary>
+    <p class="lead" style="margin:8px 0">Weight is each element's share of the lift to the first rung. Untick an element to see the number move without it.</p>
+    <div class="tablewrap"><table class="ph" style="min-width:760px"><thead><tr><th>Element</th><th>In</th><th>Weight</th><th>RM m</th><th style="text-align:left">What we put in place</th><th style="text-align:left">Evidence a bank or valuer sees</th><th style="text-align:left">Timing</th></tr></thead><tbody id="ld_body"></tbody><tfoot id="ld_foot"></tfoot></table></div>
+    <div class="grid working" style="margin-top:12px">
+      <div class="field"><label for="ld_base">First rung: share of the gap closed %</label><input id="ld_base" type="number" step="1" value="40"><div class="hint">Planning judgement from the ONZ research note of 21 Dec 2026. Low case 20%, high case 65%.</div></div>
+      <div class="field"><label for="ld_high">Second rung: share of the gap closed %</label><input id="ld_high" type="number" step="1" value="65"></div>
+    </div>
+  </details>
+  <p class="src">A planning estimate, not a valuation. The shares of the gap are judgement drawn from Malaysian project evidence and are not market data. A valuer's report will replace them.</p>
+</section>
+
+<section id="s1" class="working">
+  <header><h2><span class="step">7</span>Phase inputs</h2></header>
+  <p class="lead">Everything starts from the architect's latest Development Data (21 Dec). Load the October Rev 09 to compare.</p>
+  <div class="row" style="margin-bottom:12px;flex-wrap:wrap"><button type="button" id="load_latest">Load latest (21 Dec)</button><button type="button" id="load09">Load Rev 09 (Oct)</button></div>
+  <div class="grid">
+    <div class="field"><label for="site">Site area (sq ft)</label><input id="site" type="number" step="10" value="416430.4"><div class="hint num" id="sqft"></div></div>
+    <div class="field"><label for="tod">TOD incentive GFA (sq ft)</label><input id="tod" type="number" step="1000" value="284592.27"><div class="hint">Subject to DBKL approval. Set to 0 to see the plan without it.</div></div>
+    <div class="field"><label for="hotel">Phase 3 hotel (NFA sq ft)</label><input id="hotel" type="number" step="1000" value="112400"></div>
+    <div class="field"><label for="well">Phase 3 wellness, games, event hall (NFA)</label><input id="well" type="number" step="1000" value="29200"><div class="hint">No sales value counted.</div></div>
+    <div class="field"><label for="office">Phase 3 office (NFA sq ft)</label><input id="office" type="number" step="1000" value="798241.1"></div>
+    <div class="field"><label for="eff_p3">Phase 3 efficiency %</label><input id="eff_p3" type="number" step="any" value="89.59813133"><div class="hint">1,237,445 NFA over 1,381,101 GFA</div></div>
+    <div class="field"><label for="rsku">RSKU homes, GFA (sq ft)</label><input id="rsku" type="number" step="1000" value="129822"><div class="hint">150 homes of 800 sq ft to be provided. No sales value counted.</div></div>
+    <div class="field"><label for="rskuN">RSKU homes, NFA (sq ft)</label><input id="rskuN" type="number" step="1000" value="120000"></div>
+    <div class="field"><label for="split">Phase 1 share of home floor area %</label><input id="split" type="number" step="any" value="46.75425381"><div class="hint">1,077,685 of 2,304,999 sq ft</div></div>
+    <div class="field"><label for="eff1">Efficiency Phase 1 %</label><input id="eff1" type="number" step="0.1" value="81.9"></div>
+    <div class="field"><label for="eff2">Efficiency Phase 2 %</label><input id="eff2" type="number" step="0.1" value="81.9"></div>
+  </div>
+</section>
+
+<section id="s2" class="working">
+  <header><h2><span class="step">8</span>The homes</h2></header>
+  <p class="lead">Share is the part of each phase's home floor area that a type takes. Tickets are size times the phase price. Tick the wet and dry kitchen where the plan has both.</p>
+  <div class="tablewrap"><table id="mix">
+    <thead><tr><th>Type</th><th>Size sq ft</th><th>Share %</th><th>Wet + dry kitchen</th><th>Units P1</th><th>Units P2</th><th>Ticket P1 RM</th><th>Ticket P2 RM</th><th>RM500k line (P1 / P2)</th><th>Value RM m</th></tr></thead>
+    <tbody></tbody>
+    <tfoot><tr><td>Total</td><td></td><td id="m_share" class="num"></td><td></td><td id="m_u1" class="num"></td><td id="m_u2" class="num"></td><td id="m_psf1" class="num"></td><td id="m_psf2" class="num"></td><td></td><td id="m_val" class="num"></td></tr></tfoot>
+  </table></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="field"><label for="prem">Kitchen design premium (RM psf, your assumption)</label><input id="prem" type="number" step="5" value="0"><div class="hint">No study was found that prices this. Test it, do not assume it.</div></div>
+    <div class="field"><label for="target">Phase 1 target (RM psf)</label><input id="target" type="number" step="10" value="700"></div>
+    <div class="field"><label for="ceil">Market ceiling nearby (RM psf)</label><input id="ceil" type="number" step="10" value="820"><div class="hint">Our 2 km check for new launches. The full file is still pending.</div></div>
+  </div>
+  <div class="callout" id="mixnote"></div>
+</section>
+
+<section id="s3" class="working">
+  <header><h2><span class="step">9</span>Retail: 100k, 150k, 200k, 300k and the architect's 297,600</h2></header>
+  <p class="lead">More retail adds plan value but needs more shoppers and takes homes. Let % is how full it can realistically get. Change any number.</p>
+  <div class="grid" style="margin-bottom:12px">
+    <div class="field"><label for="cost">Build cost (RM psf of retail NFA)</label><input id="cost" type="number" step="10" value="760"><div class="hint">Guess, excludes land. Replace with the cost consultant's figure.</div></div>
+  </div>
+  <div class="tablewrap"><table id="opts">
+    <thead><tr><th>Option</th><th>Retail NFA</th><th>Let %</th><th>Plan value RM m</th><th>Market valuation RM m</th><th>Build cost RM m</th><th>Net RM m</th><th>Homes given up</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="callout" id="optnote"></div>
+  <p class="src">Let % values are guesses that fall as size rises. Homes given up are counted against the smallest option.</p>
+</section>
+
+<section id="s4" class="working">
+  <header><h2><span class="step">10</span>Other values and where the defaults come from</h2></header>
+  <div class="grid">
+    <div class="field"><label for="goal">GDV goal (RM m)</label><input id="goal" type="number" step="50" value="3000"></div>
+    <div class="field"><label for="ret_disc">Shops: lease-up allowance on market value (%)</label><input id="ret_disc" type="number" step="1" value="15"><div class="hint">RM845 psf is the value of a fully let mall. This allowance is deducted for a new, unlet one.</div></div>
+  </div>
+  <div class="tablewrap" style="margin-top:12px"><table style="min-width:520px">
+    <thead><tr><th>Input</th><th>Default</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>Site, plot ratio, GFA</td><td class="num">9.56 ac, 8.48</td><td style="text-align:left"><span class="pill ok">Architect</span> DO plan</td></tr>
+      <tr><td>Phase 3 retail, hotel, event hall, office</td><td class="num">297,600 / 112,400 / 29,200 / 798,241</td><td style="text-align:left"><span class="pill ok">Architect</span> Development Data, 21 Dec. The 6 Dec drawing had 150,872 retail.</td></tr>
+      <tr><td>TOD incentive, RSKU, phase split, efficiencies</td><td class="num">284,592 / 129,822 / 46.76% / 81.9%, 89.6%</td><td style="text-align:left"><span class="pill ok">Architect</span> Development Data, 21 Dec. TOD is subject to DBKL approval.</td></tr>
+      <tr><td>Home prices and mix</td><td class="num">RM700 Phase 1, RM800 Phase 2</td><td style="text-align:left"><span class="pill warn">Working</span> your starting prices. The mix comes from our own simulation, not final.</td></tr>
+      <tr><td>Supported retail value</td><td class="num">RM845</td><td style="text-align:left"><span class="pill warn">Verify</span> one en bloc sale</td></tr>
+      <tr><td>Let %, build cost, office and hotel market valuations</td><td class="num">see fields</td><td style="text-align:left"><span class="pill bad">Guess</span> replace when consultants report</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s0" class="working">
+  <header><h2><span class="step">11</span>Four lines for the meeting</h2></header>
+  <div class="grid">
+    <div class="field"><label for="t1">Agreed last time</label><textarea id="t1">Phase 1 first, from about RM700 psf. Phase 2 and Phase 3 follow. We share your goal and aim as high as the market will pay. The architect brings real site views, floor plans with parking, GFA, NFA and plot ratio.</textarea></div>
+    <div class="field"><label for="t2">What changed since</label><textarea id="t2">Retail in the latest data is 297,600 sq ft, about double the 150,872 sq ft in the 6 December drawing and over five times the 55,000 sq ft in October. Because the total floor area is fixed by the plot ratio, more retail means fewer homes. Below, 100k to 300k sq ft sit side by side.</textarea></div>
+    <div class="field"><label for="t3">What we ask you to decide</label><textarea id="t3">Which retail size to carry into the design: smaller retail with more homes, or larger retail with fewer homes. And the direction for the homes: family sizes with a wet and a dry kitchen.</textarea></div>
+    <div class="field"><label for="t4">Next step and date</label><textarea id="t4">The architect and ONZ confirm the design, cost and comparables with the consultants, then come back with one set of numbers. Date to be agreed.</textarea></div>
+  </div>
+</section>
+
+<section id="todo" class="working">
+  <header><h2><span class="step">12</span>Still to confirm before these numbers harden</h2></header>
+  <ul class="todo">
+    <li>Retail at 297,600 sq ft is nearly double the 6 December drawing. Confirm it is the figure to keep.</li>
+    <li>The TOD incentive of 284,592 sq ft is subject to DBKL approval. Check how the numbers look without it.</li>
+    <li>Home count: the architect's table gives 1,544 in Phase 1, 1,680 in Phase 2 and 150 RSKU, 3,374 in all. This page uses our own unit mix, so its count differs.</li>
+    <li>Construction cost from the contractor and a cost consultant, including retail car parking.</li>
+    <li>Land cost basis and the construction loan terms.</li>
+    <li>A signed anchor tenant for the grocer space, before any retail above about 100k sq ft is fixed.</li>
+    <li>Office pre-leasing, before office value is counted in full.</li>
+    <li>The 2 km transaction file for the home price ceiling.</li>
+    <li>Title type and whether first-home stamp duty relief applies to these homes. Ask conveyancing counsel.</li>
+  </ul>
+</section>
+
+<section id="notes">
+  <header><h2>Important notes</h2></header>
+  <div class="callout">
+  <p style="margin:0 0 8px"><b>This is a rule-of-thumb illustration for discussion. Working draft, 29 December 2026.</b> It is prepared by ONZ Properties as a marketing and sales adviser. It is not an architectural, engineering, cost, valuation, legal, tax or financial opinion, and it is not an offer, a promise or a guarantee of any result. It is for discussion with the landowner and the project team only. It is not an advertisement and is not meant for buyers. ONZ Properties' part in this document is the gross development value only.<span class="working"> The cost, car park, other development cost and left-over figures are illustrations, supplied to discuss the structure, and have not been confirmed by any consultant.</span></p>
+  <ol style="margin:0;padding-left:20px;display:grid;gap:4px">
+   <li><b>Final design and components.</b> Areas, home counts, the mix of homes, shops, hotel and offices, and the phasing are concepts. They will change as the design is developed and approved.</li>
+   <li class="working"><b>Cost.</b> The Cautious, Expected and Strong cases are simple assumptions. Real cost depends on the final design, specification, basements and parking, site conditions, materials, labour, contractor pricing and the time of building. A cost consultant must confirm it.</li>
+   <li><b>Values.</b> The prices are target prices for this plan, not a valuation. The shop, office and hotel prices also depend on the six elements shown above. Selling prices, rents, let-up and take-up depend on the market at the time of launch and on the tenants and operators secured. Past or nearby figures do not predict them.</li>
+   <li><b>Approvals and conditions.</b> Plot ratio, any bonus area, the additional land, building plans and the conditions of the authorities are subject to approval and can change the plan, the timing and the cost.</li>
+   <li class="po-li"><b>Costs.</b> This page shows value only. Construction, land, fees, financing, taxes and any developer's return are not included.</li>
+   <li class="working"><b>Costs not shown or not yet confirmed.</b> Land cost and premiums, taxes, holding costs and any developer's return are not included. The costs that are shown (fees, authority charges, marketing and sales, financing and contingency) are percentage allowances, not quotes.</li>
+   <li><b>Timing and sales pace.</b> The pace of selling, the order of phases and economic conditions affect cash flow and the final result.</li>
+   <li><b>Next step.</b> Before any decision is made, appoint independent consultants (design, cost, valuation, legal and financial) to confirm each item. Nobody should rely on this page alone.</li>
+  </ol></div>
+</section>
+
+
+</div>
+<script>
+/* ---- model: pure function of the inputs ---- */
+const TYPES=[{n:"Type A",size:484,share:28,psf:700,wet:false},{n:"Type B (dual key)",size:600,share:32,psf:700,wet:false},{n:"Type C",size:732,share:25,psf:675,wet:false},{n:"Type E",size:900,share:9,psf:665,wet:false},{n:"Type F (corner)",size:970,share:6,psf:650,wet:true}];
+const OPTS=[{n:"100k",nla:100000,let:85},{n:"150k",nla:150000,let:78},{n:"200k",nla:200000,let:65},{n:"Architect latest",nla:297600,let:50},{n:"300k",nla:300000,let:50}];
+const LATEST={site:416430.4,pr:8.48,tod:284592.27,ret:297600,hotel:112400,well:29200,office:798241.1,rsku:129822,rskuN:120000,eff_p3:89.59813133,split:46.75425381,eff1:81.9,eff2:81.9};
+const REV09={site:416430,pr:8.48,tod:0,ret:55000,hotel:0,well:0,office:812000,rsku:0,rskuN:0,eff_p3:78,split:45.63,eff1:75.6,eff2:73.8};
+function model(s){
+  const gfa=s.site*s.pr+s.tod, ep=s.eff_p3/100;
+  const g={ret:s.ret/ep,hotel:s.hotel/ep,well:s.well/ep,office:s.office/ep};
+  const p3G=g.ret+g.hotel+g.well+g.office, p3N=s.ret+s.hotel+s.well+s.office;
+  const homesG=Math.max(0,gfa-p3G-s.rsku), sp=Math.min(100,Math.max(0,s.split))/100;
+  const p1G=homesG*sp, p2G=homesG-p1G, p1N=p1G*s.eff1/100, p2N=p2G*s.eff2/100, resN=p1N+p2N;
+  const shareSum=s.types.reduce((a,t)=>a+t.share,0)||1;
+  let units=0,units1=0,units2=0,val=0,val1=0,val2=0,rows=[];
+  s.types.forEach(t=>{const f=t.share/shareSum,pm=t.wet?s.prem:0,ps1=s.psf1+pm,ps2=s.psf2+pm,n1=p1N*f,n2=p2N*f,u1=n1/t.size,u2=n2/t.size;
+    units1+=u1;units2+=u2;units+=u1+u2;val1+=n1*ps1;val2+=n2*ps2;val+=n1*ps1+n2*ps2;
+    rows.push({u1,u2,u:u1+u2,t1:t.size*ps1,t2:t.size*ps2,v:n1*ps1+n2*ps2});});
+  const avgSize=units?resN/units:0, avgPsf=resN?val/resN:0, upn=resN?units/resN:0;
+  const lets=s.opts.slice().sort((a,b)=>a.nla-b.nla);
+  const letFor=n=>{if(n<=lets[0].nla)return lets[0].let;for(let i=1;i<lets.length;i++){if(n<=lets[i].nla){const a=lets[i-1],b=lets[i],f=(n-a.nla)/((b.nla-a.nla)||1);return a.let+(b.let-a.let)*f;}}return lets[lets.length-1].let;};
+  const let_=letFor(s.ret);
+  const v={ret:{p:s.ret*s.p_ret,c:s.ret*s.c_ret*(1-(s.ret_disc==null?15:s.ret_disc)/100)},hotel:{p:s.hotel*s.p_hot,c:s.hotel*s.c_hot},office:{p:s.office*s.p_off,c:s.office*s.c_off}};
+  const commP=v.ret.p+v.hotel.p+v.office.p, commC=v.ret.c+v.hotel.c+v.office.c;
+  const paper=val+commP, checked=val+commC;
+  const needPsf=resN?(s.goal*1e6-commC)/resN:0, needPsfPlan=resN?(s.goal*1e6-commP)/resN:0;
+  const effAvg=(s.eff1*sp+s.eff2*(1-sp))/100, todVal=s.tod*effAvg*avgPsf;
+  const homesPerRetailSqft=(1/ep)*effAvg*upn;
+  const base=lets[0].nla;
+  const orows=s.opts.map(o=>{const chk=o.nla*s.c_ret*o.let/100,cost=o.nla*s.cost,full=o.nla*s.c_ret;return{o,paperV:o.nla*s.p_ret,chk,cost,net:chk-cost,be:full?cost/full*100:0,given:Math.max(0,o.nla-base)*homesPerRetailSqft};});
+  const perPR=s.site*0.1, prN=perPR*effAvg;
+  return {ret:s.ret,office:s.office,gfa,g,p3G,p3N,homesG,p1G,p2G,p1N,p2N,resN,units,units1,units2,val,val1,val2,rows,avgSize,avgPsf,let_,v,commP,commC,paper,checked,needPsf,needPsfPlan,todVal,homesPerRetailSqft,orows,prUnits:prN*upn,prVal:prN*avgPsf,shareSum,perPR};
+}
+if(typeof module!=="undefined")module.exports={model,TYPES,OPTS,LATEST,REV09};
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d});
+const rm=n=>"RM"+fmt(n/1e6,0)+" million";
+const rmb=n=>n>=1e9?"RM"+fmt(n/1e9,2)+" billion":rm(n);
+const HT=m=>Math.round(m.units1)+Math.round(m.units2);
+const PV=()=>$("view").value==="presenter";
+const grossF=s=>1/(1-Math.min(90,Math.max(0,s.gross_up||0))/100);
+const NUM=["gross_up","site","tod","hotel","well","office","eff_p3","rsku","rskuN","split","eff1","eff2","prem","target","ceil","p_ret","c_ret","cost","p_hot","p_off","c_hot","c_off","goal","cb","cn","cw","rb","rn","rw","o1","o2","o3","o4","o5","ret_disc","pp_ret","pp_off","pp_hot"];
+$("mix").querySelector("tbody").innerHTML=TYPES.map((t,i)=>`<tr>
+ <td>${t.n}</td>
+ <td><input id="sz${i}" type="number" step="1" value="${t.size}" aria-label="${t.n} size"></td>
+ <td><input id="sh${i}" type="number" step="1" value="${t.share}" aria-label="${t.n} share"></td>
+ <td><input id="wk${i}" type="checkbox" ${t.wet?"checked":""} aria-label="${t.n} wet and dry kitchen"></td>
+ <td class="num" id="un1${i}"></td><td class="num" id="un2${i}"></td><td class="num" id="tk1${i}"></td><td class="num" id="tk2${i}"></td><td id="fl${i}"></td><td class="num" id="vl${i}"></td></tr>`).join("");
+$("opts").querySelector("tbody").innerHTML=OPTS.map((o,i)=>`<tr>
+ <td>${o.n}</td>
+ <td><input id="on${i}" type="number" step="5000" value="${o.nla}" aria-label="${o.n} retail NFA"></td>
+ <td><input id="ol${i}" type="number" step="1" value="${o.let}" aria-label="${o.n} let percent"></td>
+ <td class="num" id="op${i}"></td><td class="num" id="oc${i}"></td><td class="num" id="ok${i}"></td><td class="num" id="oq${i}"></td><td class="num" id="og${i}"></td></tr>`).join("");
+$("retbtns").innerHTML=[[100000,"100k"],[150000,"150k"],[200000,"200k"],[300000,"300k"],[297600,"297,600"]].map(n=>`<button type="button" data-ret="${n[0]}">${n[1]}</button>`).join("");
+
+function read(){
+  const N=id=>+String($(id).value).replace(/,/g,"")||0; const s={pr:N("pr_n"),ret:N("ret_n"),psf1:N("psf1_n"),psf2:N("psf2_n"),types:[],opts:[]};
+  NUM.forEach(k=>s[k]=N(k));
+  TYPES.forEach((t,i)=>s.types.push({size:Math.max(1,+$("sz"+i).value||t.size),share:+$("sh"+i).value||0,wet:$("wk"+i).checked}));
+  OPTS.forEach((o,i)=>s.opts.push({n:o.n,nla:+$("on"+i).value||0,let:+$("ol"+i).value||0}));
+  return s;
+}
+function row(cls,label,gfa,nfa,homes,pv,cv){return `<tr class="${cls}"><td class="${cls==="sub"?"sub":""}">${label}</td><td class="num">${gfa}</td><td class="num">${nfa}</td><td class="num">${homes}</td><td class="num">${pv}</td><td class="num mktcol">${cv}</td></tr>`;}
+function render(){
+  const s=read(), m=model(s); s.oc=s.o1+s.o2+s.o3+s.o4+s.o5;
+  const PW=[31, 23, 16, 15, 7, 4, 3], PWS=PW.reduce((a,b)=>a+b,0);
+  const lift=Math.max(0,(s.pp_ret-s.p_ret)*s.ret+(s.pp_off-s.p_off)*s.office+(s.pp_hot-s.p_hot)*s.hotel);
+  let g0=0; PW.forEach((x,i)=>{if($("pe"+i).checked) g0+=lift*x/PWS;});
+  const UP=($("showprem").checked&&$("view").value==="working")?g0:0, BASE=m.paper;
+  if(UP>0&&lift>0){const f=UP/lift; m.v.ret.p+=(s.pp_ret-s.p_ret)*s.ret*f; m.v.office.p+=(s.pp_off-s.p_off)*s.office*f; m.v.hotel.p+=(s.pp_hot-s.p_hot)*s.hotel*f; m.paper+=UP; m.commP+=UP;}
+  document.body.classList.toggle("presenter",$("view").value==="presenter");
+  document.body.classList.toggle("showmkt",$("showmkt").checked&&$("view").value==="working");
+  document.body.classList.toggle("showprem",$("showprem").checked);
+  document.body.classList.toggle("showgoal",$("showgoal").checked);
+  const WV=$("view").value==="working"; $("pr").min=WV?6:8; $("pr").max=WV?10:9; $("pr_h").textContent=WV?"Each +0.10 adds "+fmt(m.perPR)+" sq ft GFA, about "+fmt(m.prUnits)+" homes, about "+rm(m.prVal)+".":"";
+  $("ret_h").textContent="Each extra 10,000 sq ft of retail takes about "+fmt(10000*m.homesPerRetailSqft)+" homes.";
+  $("psf1_h").textContent="Phase 1: "+fmt(m.units1)+" homes, "+rm(m.val1)+".";
+  $("psf2_h").textContent="Phase 2: "+fmt(m.units2)+" homes, "+rm(m.val2)+".";
+  $("sqft").textContent=fmt(s.site/43560,3)+" acres";
+  $("pr_t").textContent=s.tod>0?"Plus bonus area of "+fmt(s.tod)+" sq ft (subject to approval).":"No TOD incentive counted.";
+  const gap=m.checked-s.goal*1e6, gapP=m.paper-s.goal*1e6;
+  $("tiles").innerHTML=[
+   ["Total floor area",fmt(m.gfa/1e6,2)+"M sf",fmt((m.gfa-s.tod)/1e6,2)+"M sq ft at plot ratio "+fmt(s.pr,2)+(s.tod>0?", plus "+fmt(s.tod/1e6,2)+"M sq ft bonus area subject to approval":""),""],
+   ["Homes, our unit mix","About "+fmt(Math.round(m.units/10)*10),"avg "+fmt(m.avgSize)+" sf, to be updated with the final mix",""],
+   ["Plan value",rmb(m.paper),PV()?"at net selling prices":"gross price (before rebates and discounts) "+rmb(m.paper*grossF(s)),""],
+   ["Market valuation",rmb(m.checked),"gap to plan value "+rm(m.paper-m.checked),"","mkt"],
+   ["Goal",rmb(s.goal*1e6),"plan value "+(gapP>=0?"reaches it":rm(-gapP)+" below"),(gapP>=0?"good":""),"goalx"]
+  ].map(t=>`<div class="tile ${t[3]} ${t[4]||""}"><small>${t[0]}</small><b>${t[1]}</b><span>${t[2]}</span></div>`).join("");
+  // phase table
+  const mm=n=>fmt(n/1e6);
+  const p3pv=m.commP, p3cv=m.commC;
+  $("phbody").innerHTML=
+    row("","Phase 1 homes",fmt(m.p1G),fmt(m.p1N),fmt(m.units1),mm(m.val1),mm(m.val1))+
+    row("","Phase 2 homes",fmt(m.p2G),fmt(m.p2N),fmt(m.units2),mm(m.val2),mm(m.val2))+
+    row("grp","Phase 3 commercial",fmt(m.p3G),fmt(m.p3N),"",mm(m.commP),mm(m.commC))+
+    row("sub","Retail",fmt(m.g.ret),fmt(s.ret),"",mm(m.v.ret.p),mm(m.v.ret.c))+
+    row("sub","Hotel",fmt(m.g.hotel),fmt(s.hotel),"",mm(m.v.hotel.p),mm(m.v.hotel.c))+
+    row("sub","Wellness, games, event hall (no value)",fmt(m.g.well),fmt(s.well),"","0","0")+
+    row("sub","Office",fmt(m.g.office),fmt(s.office),"",mm(m.v.office.p),mm(m.v.office.c))+
+    row("","Other homes to be provided (no value; homes and sellable area not in the totals)",fmt(s.rsku),fmt(s.rskuN),"150","0","0");
+  $("phfoot").innerHTML=row("","Total, with bonus area",fmt(m.p1G+m.p2G+m.p3G+s.rsku),fmt(m.p1N+m.p2N+m.p3N),fmt(HT(m)),mm(m.paper),mm(m.checked));
+  const gu=grossF(s);
+  $("sizebody").innerHTML=TYPES.map((t,i)=>{const sz=s.types[i].size,r=m.rows[i];return `<tr><td>${sz} sq ft${t.n.includes("(")?" "+t.n.slice(t.n.indexOf("(")):""}</td><td class="num">${fmt(r.t1)}</td><td class="num working">${fmt(r.t1*gu)}</td><td class="num">${fmt(r.t2)}</td><td class="num working">${fmt(r.t2*gu)}</td></tr>`;}).join("");
+  const n1=m.p1N?m.val1/m.p1N:0,n2=m.p2N?m.val2/m.p2N:0;
+  $("sizefoot").innerHTML=`<tr><td>Per sq ft</td><td class="num">RM${fmt(n1)}</td><td class="num working">RM${fmt(n1*gu)}</td><td class="num">RM${fmt(n2)}</td><td class="num working">RM${fmt(n2*gu)}</td></tr>`+
+   `<tr><td>Homes</td><td class="num" colspan="${PV()?1:2}">${fmt(m.units1)}</td><td class="num" colspan="${PV()?1:2}">${fmt(m.units2)}</td></tr>`+
+   `<tr class="grp"><td>Total GDV RM m</td><td class="num">${fmt(m.val1/1e6)}</td><td class="num working">${fmt(m.val1*gu/1e6)}</td><td class="num">${fmt(m.val2/1e6)}</td><td class="num working">${fmt(m.val2*gu/1e6)}</td></tr>`;
+  const g1=m.val1*gu, g2=m.val2*gu, g3=m.commP*gu, gT=g1+g2+g3;
+  $("grossnote").innerHTML=`<b>Total gross GDV by phase.</b> Phase 1 homes ${rmb(g1)} (net ${rmb(m.val1)}). Phase 2 homes ${rmb(g2)} (net ${rmb(m.val2)}). Phase 3 shops, hotel and offices ${rmb(g3)}, on the same basis. <b>Total gross GDV ${rmb(gT)}</b>, against a net plan value of ${rmb(m.paper)}.`;
+  const over=m.p3G>m.gfa;
+  $("gfanote").className="callout"+(over?" bad":"");
+  $("gfanote").textContent= over?"Phase 3 and the extra homes use more than the whole floor area. Lower the commercial areas or raise the plot ratio.":`Phase 3 takes ${fmt(m.p3G/m.gfa*100)}% of the floor area. Homes in Phases 1 and 2 get ${fmt(m.homesG/m.gfa*100)}%.`;
+  // bridge
+  const SG=$("showgoal").checked, max=Math.max(SG?s.goal*1e6:0,m.paper,m.checked)*1.04, w=v=>(v/max*100).toFixed(1)+"%";
+  const seg=p=>p.map(x=>`<i style="width:${w(x[0])};background:${x[1]}"></i>`).join("");
+  $("cmp").innerHTML=
+   `<div class="line"><span>Plan</span><div class="track">${seg([[m.val,"var(--bar1)"],[m.v.ret.p,"var(--bar2)"],[m.v.office.p,"var(--bar4)"],[m.v.hotel.p,"var(--bar3)"]])}<span class="mark goalx" style="left:${w(s.goal*1e6)}"></span></div><span class="num">${rmb(m.paper)}</span></div>`+
+   `<div class="line mkt"><span>Market</span><div class="track">${seg([[m.val,"var(--bar1)"],[m.v.ret.c,"var(--bar2)"],[m.v.office.c,"var(--bar4)"],[m.v.hotel.c,"var(--bar3)"]])}<span class="mark goalx" style="left:${w(s.goal*1e6)}"></span></div><span class="num">${rmb(m.checked)}</span></div>`+
+   `<div class="legend"><em style="--c:var(--bar1)">Homes ${rmb(m.val)}</em><em style="--c:var(--bar2)">Shops ${rmb(m.v.ret.p)}</em><em style="--c:var(--bar4)">Offices ${rmb(m.v.office.p)}</em><em style="--c:var(--bar3)">Hotel ${rmb(m.v.hotel.p)}</em><em class="goalx" style="--c:var(--ink)">Goal ${rmb(s.goal*1e6)}</em></div>`;
+  const cum=[m.checked,m.checked+(m.v.ret.p-m.v.ret.c),m.checked+(m.v.ret.p-m.v.ret.c)+(m.v.office.p-m.v.office.c),m.paper];
+  const rr=(a,b2,c,d,cls)=>`<tr class="${cls||""}"><td>${a}</td><td style="text-align:left">${b2}</td><td class="num">${c}</td><td class="num">${d}</td></tr>`;
+  $("routebody").innerHTML=
+    rr("Market valuation today","Homes at your phase prices, commercial at today's evidence",mm(m.checked),mm(cum[0]),"grp")+
+    rr("+ Retail","Signed anchor and pre-leases, then confirmed rents (today a "+fmt(s.ret_disc)+"% lease-up allowance is deducted)",mm(m.v.ret.p-m.v.ret.c),mm(cum[1]))+
+    rr("+ Office","Anchor tenant pre-lease, then signed rents",mm(m.v.office.p-m.v.office.c),mm(cum[2]))+
+    rr("+ Hotel","Operator agreement with room count and fee",mm(m.v.hotel.p-m.v.hotel.c),mm(cum[3]))+
+    rr("Plan value","Reached in full as rents and the market catch up, tracked through signed leases","",mm(m.paper),"grp")+
+    rr("Goal "+rmb(s.goal*1e6),gapP>=0?"Reached at plan values":"Remaining at plan values",gapP>=0?"":mm(-gapP),"","goalx");
+  $("gapnote").className="callout";
+  $("gapnote").innerHTML=(!SG?"":gapP>=0?`At plan values the total reaches the goal.`:`To reach the goal at plan values, homes would need to average <b>RM${fmt(m.needPsfPlan)} psf</b>. Homes now average RM${fmt(m.avgPsf)} psf, and nearby new launches reach about RM${fmt(s.ceil)}.`)+(s.tod>0?` The plan also counts bonus area of ${fmt(s.tod)} sq ft, worth about ${rm(m.todVal)} of home value, subject to approval.`:"");
+  $("bigline").innerHTML= !SG ? `All together the plan is worth <b>${rmb(m.paper)}</b>.` : gapP>=0 ? `All together the plan is worth <b>${rmb(m.paper)}</b>. That reaches the goal of ${rmb(s.goal*1e6)}.` : `All together the plan is worth <b>${rmb(m.paper)}</b>. The goal is ${rmb(s.goal*1e6)}, so we are ${rm(-gapP)} short.`;
+  [["b","cb","rb"],["n","cn","rn"],["w","cw","rw"]].forEach((c,k)=>{const val=m.paper*(s[c[2]]/100), cost=m.gfa*s[c[1]], left=val-cost;
+    $("fv"+k).textContent=fmt(val/1e6); $("fc"+k).textContent=fmt(cost/1e6); $("fe"+k).textContent=fmt(left/1e6); const oth=val*s.oc/100, sur=left-oth; $("fo"+k).textContent=fmt(oth/1e6); $("fs"+k).textContent=fmt(sur/1e6); $("fx"+k).textContent=sur>0?fmt(sur/10/1e6,1):"0";});
+  fzDraw3(s,m); $("ev_ret").textContent="RM"+fmt(s.c_ret); $("ev_off").textContent="RM"+fmt(s.c_off); $("ev_hot").textContent="RM"+fmt(s.c_hot); $("ev_h").textContent="RM"+fmt(s.psf1)+" and RM"+fmt(s.psf2); const hv=s.c_hot*s.hotel; $("ev_hv").textContent="RM"+fmt(hv/1e6)+"m"; $("ev_hr").textContent=fmt(hv/600000)+" to "+fmt(hv/500000); $("ev_offd").textContent=fmt(Math.max(0,(1-s.c_off/1121)*100))+"%"; const tk=m.rows.find(r=>r.u1&&Math.abs(r.u1-732)<2); $("ev_tk").textContent="RM"+fmt(Math.round(732*s.psf1/1000)*1000);
+  let got=0; PW.forEach((x,i)=>{const a=lift*x/PWS; $("pa"+i).textContent=fmt(a/1e6); if($("pe"+i).checked) got+=a;});
+  $("pv").textContent=fmt((BASE+got)/1e6)+" (RM"+fmt((BASE+got)/1e9,2)+"B)";
+  $("pfill").style.width=(lift?got/lift*100:0)+"%"; $("pstart").textContent="Plan value before these elements "+rmb(BASE); $("pend").textContent="Up to "+rmb(BASE+lift);
+  $("pbig").innerHTML="The plan value before these elements is <b>"+rmb(BASE)+"</b>. With them delivered, it can reach <b>"+rmb(BASE+lift)+"</b>. The plan value above follows what is ticked.";
+  drawPicture2(s,m);
+  const gRet=m.v.ret.p-m.v.ret.c, gOff=m.v.office.p-m.v.office.c, gHot=m.v.hotel.p-m.v.hotel.c, gTot=m.paper-m.checked;
+  const gPrice=s.ret*(s.p_ret-s.c_ret), gLet=s.ret*s.c_ret*(s.ret_disc/100);
+  const wr=(a,b2,c,d,e,cls)=>`<tr class="${cls||""}"><td class="${cls==="sub"?"sub":""}">${a}</td><td style="text-align:left">${b2}</td><td style="text-align:left">${c}</td><td class="num">${d}</td><td style="text-align:left">${e}</td></tr>`;
+  $("whybody").innerHTML=
+    wr("Homes",`RM${fmt(s.psf1)} and RM${fmt(s.psf2)} psf`,"Same prices","0","The part we steer through design, unit mix and launch pricing.")+
+    wr("Retail",`RM${fmt(s.p_ret)} psf, all let`,`RM${fmt(s.c_ret)} psf, less ${fmt(s.ret_disc)}% lease-up allowance`,mm(gRet),"Signed anchor and pre-leases, then confirmed rents. A smaller, fuller retail block fills more easily.","grp")+
+    wr("of which, value per sq ft",`RM${fmt(s.p_ret)} psf`,`RM${fmt(s.c_ret)} psf `,mm(gPrice),"Confirmed rents and a valuer's view.","sub")+
+    wr("of which, let-up","All space let",`${fmt(s.ret_disc)}% lease-up allowance`,mm(gLet),"Each signed tenant moves value out of this line.","sub")+
+    wr("Office",`RM${fmt(s.p_off)} psf`,`RM${fmt(s.c_off)} psf`,mm(gOff),"A pre-lease to an anchor tenant, then a signed rent.","grp")+
+    wr("Hotel",`RM${fmt(s.p_hot)} psf`,`RM${fmt(s.c_hot)} psf`,mm(gHot),"An operator agreement with room count and fee.","grp");
+  const bigName=[["retail",gRet],["office",gOff],["hotel",gHot]].sort((a,b)=>b[1]-a[1])[0];
+  const sizes=m.orows.map(r=>`${fmt(r.o.nla/1000,r.o.nla%1000?1:0)}k: ${rm(r.paperV-r.o.nla*s.c_ret*(1-s.ret_disc/100))}`).join(", ");
+  $("whynote").textContent=`Total gap ${rm(gTot)}. Largest part: ${bigName[0]}, ${rm(bigName[1])} (${fmt(gTot?bigName[1]/gTot*100:0)}%). The retail part depends on its size: smaller retail, smaller gap. Signed evidence closes a large share of it, and the balance follows with rents and market growth over time. Retail gap by size: ${sizes}.`;
+  $("bridgesrc").textContent="Plan value uses the plan's values for retail, hotel and office. Market valuation uses recent market evidence, and deducts a lease-up allowance from retail. Both are indicative. Signed evidence closes a large share of the gap, and the balance follows with rents and market growth over time.";
+  // mix
+  TYPES.forEach((t,i)=>{const r=m.rows[i];
+    $("un1"+i).textContent=fmt(r.u1); $("un2"+i).textContent=fmt(r.u2); $("tk1"+i).textContent=fmt(r.t1); $("tk2"+i).textContent=fmt(r.t2); $("vl"+i).textContent=fmt(r.v/1e6,1);
+    const pl=t=>t<=500000?'<span class="pill ok">under</span>':(t<=520000?'<span class="pill warn">just over</span>':'<span class="pill">over</span>');
+    $("fl"+i).innerHTML=pl(r.t1)+" "+pl(r.t2);});
+  $("m_share").textContent=fmt(m.shareSum)+"%"; $("m_psf1").textContent="RM"+fmt(s.psf1)+" psf"; $("m_psf2").textContent="RM"+fmt(s.psf2)+" psf"; $("m_u1").textContent=fmt(m.units1); $("m_u2").textContent=fmt(m.units2); $("m_val").textContent=fmt(m.val/1e6,1);
+  const aShare=s.types[0].share/m.shareSum*100, msgs=[];
+  msgs.push(`Phase 1 at RM${fmt(s.psf1)} psf (target RM${fmt(s.target)}, ${s.psf1>=s.target?"met":"RM"+fmt(s.target-s.psf1)+" short"}). Phase 2 at RM${fmt(s.psf2)} psf${s.psf2>s.ceil?", above":", inside"} the RM${fmt(s.ceil)} psf we see nearby. Blended RM${fmt(m.avgPsf)} psf.`);
+  if(Math.abs(m.shareSum-100)>0.5)msgs.push(`Shares add to ${fmt(m.shareSum)}%. They are scaled to 100%.`);
+  if(aShare>30)msgs.push(`The smallest type is ${fmt(aShare)}% of the mix. Our own evaluation capped it near 20 to 30%.`);
+  msgs.push("Tickets near RM500k matter for first-home stamp duty. Title type to be confirmed with counsel.");
+  $("mixnote").textContent=msgs.join(" ");
+  // options
+  m.orows.forEach((r,k)=>{$("op"+k).textContent=fmt(r.paperV/1e6);$("oc"+k).textContent=fmt(r.chk/1e6);$("ok"+k).textContent=fmt(r.cost/1e6);
+    $("oq"+k).innerHTML=`<span style="color:${r.net<0?"var(--bad)":"inherit"}">${fmt(r.net/1e6)}</span>`;$("og"+k).textContent=fmt(r.given);});
+  const so=m.orows.slice().sort((a,b)=>a.net-b.net),worst=so[0],best=so[so.length-1];
+  $("optnote").className="callout"+(worst.net<0?" bad":"");
+  $("optnote").textContent=`Best net: ${fmt(best.o.nla)} sq ft at ${rm(best.net)}. Weakest: ${fmt(worst.o.nla)} sq ft at ${rm(worst.net)}, giving up about ${fmt(worst.given)} homes against the smallest option. At these costs, retail needs about ${fmt(m.orows[0].be)}% of it let just to cover its build cost.`;
+  window._summary=summary(s,m,gap,gapP); stepNo(); renderAdd(s,m); renderRoad(s,m); renderMall(s,m);
+}
+const LADDER=[
+ {k:"Signed anchors and operators",w:31,put:"A grocer anchor, an anchor office tenant and a hotel operator, each signed.",ev:"Agreements to lease, hotel management agreement",t:"Letters of intent in months; leases before or late in construction"},
+ {k:"Delivery team and track record",w:23,put:"An experienced development manager or partner, and a main contractor with a completed-projects record.",ev:"Appointment letters, completed-projects dossier, performance bond",t:"Before launch"},
+ {k:"Certified build quality",w:16,put:"A green rating from the design stage and a quality target written into the main contract.",ev:"Provisional green certificate, quality clause in the contract",t:"6 to 9 months to provisional"},
+ {k:"A working neighbourhood",w:15,put:"School or childcare, clinic and grocer, covered public space, with homes, offices and hotel working together.",ev:"Operator agreements and a phasing plan",t:"Builds over 3 to 5 years"},
+ {k:"Funding and phased launches",w:7,put:"Equity and construction funding in place, with launches released in stages.",ev:"Bank letters and end-financing panel letters",t:"Before first launch"},
+ {k:"Self-sustaining design",w:4,put:"Shared cooling or energy, rooftop solar and water reuse.",ev:"Energy model and operator agreement",t:"Design stage"},
+ {k:"Access we already have",w:4,put:"A covered walkway to the existing stations and traffic clearance.",ev:"Walkway consent and traffic assessment",t:"12 to 24 months"}];
+/* ---- additional land: worked out beside the current plan, never mixed into it ---- */
+const AL_USE=["Phase 1 homes","Phase 2 homes","Phase 3 shops","Phase 3 offices","Phase 3 hotel"];
+const AL_SET=[["Phases 2 and 3, in proportion","p23"],["All components, in proportion","all"],["Phase 1 homes",[100,0,0,0,0]],["Phase 2 homes",[0,100,0,0,0]],["Both home phases, equally",[50,50,0,0,0]],["Phase 3 shops",[0,0,100,0,0]],["Phase 3 offices",[0,0,0,100,0]],["Phase 3 hotel",[0,0,0,0,100]],["Phase 3 commercial, equally",[0,0,33.33,33.33,33.34]],["All components, equally",[20,20,20,20,20]]];
+let alLinked=true, alProp="p23";
+const MALL=150000, MF=LATEST.ret-MALL, M_OFF=Math.round((LATEST.office+MF*LATEST.office/(LATEST.office+LATEST.hotel))*10)/10, M_HOT=Math.round((LATEST.hotel+MF*LATEST.hotel/(LATEST.office+LATEST.hotel))*10)/10, mallOn=m=>Math.round(m.ret)===MALL&&Math.abs(m.office-M_OFF)<1;
+const alPropSh=(m,k)=>{const g=[k==="p23"?0:m.p1G,m.p2G,mallOn(m)?0:m.g.ret,m.g.office,m.g.hotel],t=g.reduce((a,b)=>a+b,0)||1;return g.map(x=>x/t*100);};
+const alSh=m=>alProp?alPropSh(m,alProp):AL_USE.map((_,i)=>Math.max(0,+$("al_s"+i).value||0));
+const alPick=(p,sh)=>typeof p[1]==="string"?alProp===p[1]:!alProp&&p[1].every((x,k)=>Math.abs(x-sh[k])<0.02);
+$("al_rows").innerHTML=AL_USE.map((u,i)=>`<tr><td>${u}</td><td><input id="al_s${i}" type="number" min="0" step="5" value="${i===1?100:0}" aria-label="${u} share of the added floor area"></td><td class="num" id="al_g${i}"></td><td class="num" id="al_n${i}"></td><td class="num" id="al_h${i}"></td><td class="num" id="al_v${i}"></td><td class="num mktcol" id="al_c${i}"></td></tr>`).join("");
+$("al_presets").innerHTML=AL_SET.map((p,i)=>`<button type="button" data-al="${i}">${p[0]}</button>`).join("");
+function addLand(s,m,gfa,shares){
+  const sum=shares.reduce((a,b)=>a+b,0), ep=s.eff2/100, q=(a,b,d)=>b>0?a/b:d;
+  const upn=q(m.units,m.resN,0);
+  const U=[[s.eff1/100,q(m.val1,m.p1N,s.psf1),q(m.val1,m.p1N,s.psf1),upn],[s.eff2/100,q(m.val2,m.p2N,s.psf2),q(m.val2,m.p2N,s.psf2),upn],
+    [ep,q(m.v.ret.p,s.ret,s.p_ret),q(m.v.ret.c,s.ret,s.c_ret*(1-s.ret_disc/100)),0],[ep,q(m.v.office.p,s.office,s.p_off),q(m.v.office.c,s.office,s.c_off),0],[ep,q(m.v.hotel.p,s.hotel,s.p_hot),q(m.v.hotel.c,s.hotel,s.c_hot),0]];
+  const rows=U.map((u,i)=>{const g=sum>0?gfa*shares[i]/sum:0,n=g*u[0];return{g,n,h:n*u[3],v:n*u[1],c:n*u[2]};});
+  return rows.reduce((t,r)=>{for(const k of ["g","n","h","v","c"])t[k]+=r[k];return t;},{g:0,n:0,h:0,v:0,c:0,rows,sum});
+}
+function alNow(s,m){const N=id=>Math.max(0,+String($(id).value).replace(/,/g,"")||0); return addLand(s,m,N("al_area")*(alLinked?s.pr:N("al_pr")),alSh(m));}
+function stepNo(){$("st5").textContent=PV()?"4":"5";$("st5a").textContent=PV()?"4A":"5A";}
+const SGon=()=>$("showgoal").checked;
+function renderAdd(s,m){
+  const on=$("al_on").checked, N=id=>Math.max(0,+String($(id).value).replace(/,/g,"")||0);
+  $("al_lab").classList.toggle("on",on); $("al_body").hidden=!on; document.body.classList.toggle("showal",on); $("al_lead").textContent=on?"The plan with the additional land included.":"Switch this on to see the plan with the additional land included."; $("al_quick").classList.toggle("on",on); $("al_quick").textContent=on?"Additional land included":"Include the additional land"; $("al_quick").setAttribute("aria-pressed",on);
+  if(!on)return;
+  if(alLinked)$("al_pr").value=s.pr;
+  if(alProp)alPropSh(m,alProp).forEach((x,i)=>{$("al_s"+i).value=x.toFixed(1);});
+  const area=N("al_area"), pr=N("al_pr"), gfa=area*pr, sh=alSh(m), t=addLand(s,m,gfa,sh), mm=v=>fmt(v/1e6);
+  $("al_ac").textContent=fmt(area/43560,3)+" acres";
+  $("al_prh").textContent=(alLinked?"Follows the main site.":Math.abs(pr-s.pr)<0.005?"Same as the main site.":"Set separately. Main site is "+fmt(s.pr,2)+".");
+  $("al_same").classList.toggle("on",alLinked);
+  t.rows.forEach((r,i)=>{$("al_g"+i).textContent=fmt(r.g);$("al_n"+i).textContent=fmt(r.n);$("al_h"+i).textContent=i<2?fmt(r.h):"";$("al_v"+i).textContent=fmt(r.v/1e6,1);$("al_c"+i).textContent=fmt(r.c/1e6,1);});
+  const off=Math.abs(t.sum-100)>0.05;
+  $("al_foot").innerHTML=`<tr><td>Total${off?(t.sum>0?" (shares scaled to 100%)":" (enter a share)"):""}</td><td class="num">${fmt(t.sum,off?1:0)}</td><td class="num">${fmt(t.g)}</td><td class="num">${fmt(t.n)}</td><td class="num">${fmt(t.h)}</td><td class="num">${fmt(t.v/1e6,1)}</td><td class="num mktcol">${fmt(t.c/1e6,1)}</td></tr>`;
+  document.querySelectorAll("#al_presets button").forEach((b,i)=>b.classList.toggle("on",alPick(AL_SET[i],sh)));
+  const goal=s.goal*1e6, tot=m.paper+t.v, nfa=m.p1N+m.p2N+m.p3N, left=(v,g)=>v*(s.rn/100)*(1-s.oc/100)-g*s.cn, l0=left(m.paper,m.gfa), l1=left(tot,m.gfa+t.g);
+  const ba=(l,a,b,c,cls)=>`<tr class="${cls||""}"><td>${l}</td><td class="num">${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`;
+  const sg=v=>(v<0?"-":"+")+fmt(Math.abs(v)), gu=grossF(s);
+  $("al_big").innerHTML=`The additional land adds <b>${rm(t.v)}</b>. Net GDV goes from ${rmb(m.paper)} to <b>${rmb(tot)}</b>.`;
+  if(mallOn(m)&&alProp)$("al_basis").textContent=$("al_basis").textContent.replace(/\.$/,", with the mall kept at 150,000 sq ft.");
+  $("al_eff").textContent=fmt(s.eff2,1);
+  const pk=AL_SET.find(p=>alPick(p,sh)), a0=pk?pk[0]:"";
+  $("al_basis").textContent="Worked out at "+(Math.abs(pr-s.pr)<0.005?"the same plot ratio as the main site, ":"a plot ratio of ")+fmt(pr,2)+". The added floor area goes to: "+(a0?a0.charAt(0).toLowerCase()+a0.slice(1):"your own split")+".";
+  $("al_ba").innerHTML=ba("Land sq ft",fmt(s.site),sg(area),fmt(s.site+area))+ba("Built area (GFA) sq ft",fmt(m.gfa),sg(t.g),fmt(m.gfa+t.g))+ba("Sellable area (NFA) sq ft",fmt(nfa),sg(t.n),fmt(nfa+t.n))+ba("Homes, our unit mix",fmt(HT(m)),sg(t.h),fmt(HT(m)+Math.round(t.h)))+
+    ba("Net GDV RM m",mm(m.paper),sg(t.v/1e6),mm(tot),"grp")+ba("Gross GDV RM m",mm(m.paper*gu),sg(t.v*gu/1e6),mm(tot*gu),"working")+
+    ba("Left before land and the developer's return, Expected case, RM m (illustration)",mm(l0),sg((l1-l0)/1e6),mm(l1),"working")+
+    ba("Net GDV against the goal of "+rmb(goal)+", RM m",sg((m.paper-goal)/1e6),"",sg((tot-goal)/1e6),"goalx");
+  $("al_cmp").innerHTML=AL_SET.map((p,i)=>{const x=addLand(s,m,gfa,typeof p[1]==="string"?alPropSh(m,p[1]):p[1]),n=m.paper+x.v,pick=alPick(p,sh);return `<tr class="${pick?"pick":""}"><td>${p[0]}</td><td class="num">${fmt(x.h)}</td><td class="num">${fmt(x.v/1e6,1)}</td><td class="num mktcol">${fmt(x.c/1e6,1)}</td><td class="num">${mm(n)}</td><td class="num goalx">${sg((n-goal)/1e6)}</td></tr>`;}).join("");
+  const T=$("tiles").children, inc='<span class="inc">(including the additional land)</span>', G2=m.gfa+t.g;
+  const setT=(k,b,x)=>{T[k].querySelector("b").textContent=b;T[k].querySelector("span").outerHTML=inc+"<span>"+x+"</span>";};
+  setT(0,fmt(G2/1e6,2)+"M sf","main site "+fmt(m.gfa)+" sq ft"+(s.tod>0?" with bonus area subject to approval":"")+", additional land "+fmt(t.g)+" sq ft");
+  if(t.h>0)setT(1,"About "+fmt(Math.round((m.units+t.h)/10)*10),"main site about "+fmt(Math.round(m.units/10)*10)+", to be updated with the final mix");
+  setT(2,rmb(tot),"main site "+rmb(m.paper)+(PV()?", additional land "+rm(t.v)+", at net selling prices":". Gross price (before rebates and discounts) "+rmb(tot*gu)));
+  if(SGon()){const d=tot-goal;T[4].querySelector("span").textContent=d>=0?"plan value reaches it (including the additional land)":rm(-d)+" to go (including the additional land)";T[4].classList.toggle("good",d>=0);}
+  if(PV()&&!SGon()){
+    const w=v=>(v/tot*100).toFixed(2)+"%", P=[["Homes",m.val,"var(--bar1)"],["Shops",m.v.ret.p,"var(--bar2)"],["Offices",m.v.office.p,"var(--bar4)"],["Hotel",m.v.hotel.p,"var(--bar3)"],["Additional land",t.v,"color-mix(in srgb, var(--bar1) 58%, #000)"]];
+    $("bigline").innerHTML=`All together the plan is worth <b>${rmb(tot)}</b>. The main site is ${rmb(m.paper)} and the additional land is ${rm(t.v)}.`;
+    $("cmp").innerHTML=`<div class="line"><span>Plan</span><div class="track">${P.map(p=>`<i style="width:${w(p[1])};background:${p[2]}"></i>`).join("")}</div><span class="num">${rmb(tot)}</span></div><div class="legend">${P.map(p=>`<em style="--c:${p[2]}">${p[0]} ${rmb(p[1])}</em>`).join("")}</div>`;
+  }
+  const L=window._summary.split("\n"); L.splice(L.length-1,0,`Including the additional land (${fmt(area)} sq ft at plot ratio ${fmt(pr,2)}): adds ${fmt(t.g)} sq ft GFA, ${fmt(t.n)} sq ft NFA, ${fmt(t.h)} homes and ${rm(t.v)}. Net GDV ${rmb(tot)}${PV()?"":", gross GDV "+rmb(tot*gu)}, with the six elements in place.`); window._summary=L.join("\n");
+}
+/* ---- road to the commercial price: starting prices are the ones on the first plan (shops 1,000, offices and hotel 900) ---- */
+const START={p_ret:1000,p_off:900,p_hot:900};
+function renderRoad(s,m){
+  const on=$("al_on").checked, tot=(S,M)=>M.paper+(on?alNow(S,M).v:0), s0=Object.assign({},s,START), a=tot(s0,model(s0)), b=tot(s,m), up=b-a;
+  const ps=[s.p_ret,s.p_off,s.p_hot], lo=Math.min(...ps), hi=Math.max(...ps);
+  $("road").hidden=up<=0; if(up<=0)return;
+  $("rd_p").textContent="RM"+fmt(lo)+(hi>lo?" to RM"+fmt(hi):"")+" psf";
+  $("rd_big").innerHTML=`<b>${rmb(b)}</b> is the value when all six are in place.`;
+  $("rd_a").style.width=(a/b*100)+"%"; $("rd_b").style.width=(up/b*100)+"%";
+  $("rd_lab").innerHTML=`<span><b>${rmb(a)}</b>Shops at RM1,000, offices and hotel at RM900 psf</span><span class="r"><b>+${rm(up)}</b>With the six elements</span>`;
+  const T=$("tiles").children[2], n=document.createElement("span"); n.className="inc"; n.textContent="(with the six elements in place)"; const k=T.querySelector(".inc"); (k||T.querySelector("b")).after(n);
+}
+function renderMall(s,m){
+  const on=$("al_on").checked, sc=(r,o,h)=>{const S=Object.assign({},s,{ret:r,office:o,hotel:h}),M=model(S),t=on?alNow(S,M):null; const homes=HT(M)+(t?Math.round(t.h):0), shops=r+(t?t.rows[2].n:0);
+    return {homes,shops,off:o+(t?t.rows[3].n:0),hot:h+(t?t.rows[4].n:0),v:M.paper+(t?t.v:0),own:homes*3*7.5/shops};};
+  const A=sc(LATEST.ret,LATEST.office,LATEST.hotel), B=sc(MALL,M_OFF,M_HOT), act=mallOn(m), pc=x=>"about "+fmt(Math.round(Math.min(1,x)*20)*5)+"%", ppl=fmt(Math.round(B.homes*3/1000)*1000);
+  $("ml_btn").textContent=act?"Community mall option on":"See this option"; $("ml_btn").classList.toggle("on",act); $("ml_btn").setAttribute("aria-pressed",act);
+  $("ml_big").innerHTML=`<b>${rmb(B.v)}</b>, with a mall sized for the people who live and work here.`;
+  $("ml_c1").textContent=`About ${ppl} residents on site. They can support around half of the mall on their own.`;
+  const r=(l,a,b,c)=>`<tr class="${c||""}"><td>${l}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`;
+  $("ml_t").innerHTML=r("Shops sq ft",fmt(A.shops),fmt(B.shops))+r("Offices sq ft",fmt(A.off),fmt(B.off))+r("Hotel sq ft",fmt(A.hot),fmt(B.hot))+r("Homes",fmt(A.homes),fmt(B.homes))+r("Net GDV RM m",fmt(A.v/1e6),fmt(B.v/1e6),"grp")+
+    r("Supported by residents (private)",pc(A.own),pc(B.own),"working")+r("Needed from outside (private)",pc(1-A.own),pc(1-B.own),"working");
+  if(act){const T=$("tiles").children[2], n=document.createElement("span"); n.className="inc"; n.textContent="(with the community mall option)"; const k=T.querySelectorAll(".inc"); (k.length?k[k.length-1]:T.querySelector("b")).after(n);}
+}
+let _ldBuilt=false;
+function renderLadder(s,m){
+  if(!_ldBuilt){
+    $("ld_body").innerHTML=LADDER.map((e,i)=>`<tr><td class="l">${e.k}</td><td><input type="checkbox" id="ldk${i}" checked aria-label="Include ${e.k}"></td><td class="num">${e.w}% <span class="wbar" style="width:${e.w*2}px"></span></td><td class="num" id="ldv${i}"></td><td class="l">${e.put}</td><td class="l">${e.ev}</td><td class="l">${e.t}</td></tr>`).join("");
+    _ldBuilt=true;
+  }
+  const gap=m.paper-m.checked;
+  if(gap<=0){$("ld_big").textContent="Plan value is at or below today's market valuation, so no lift is needed.";$("ld_sub").textContent="";$("ld_bar").innerHTML="";$("ld_leg").innerHTML="";$("ld_rungs").innerHTML="";$("ld_foot").innerHTML="";return;}
+  const bp=Math.max(0,Math.min(100,+$("ld_base").value||0))/100, hp=Math.max(bp,Math.min(100,+$("ld_high").value||0)/100);
+  const on=LADDER.map((e,i)=>$("ldk"+i)&&$("ldk"+i).checked), wOn=LADDER.reduce((a,e,i)=>a+(on[i]?e.w:0),0)/LADDER.reduce((a,e)=>a+e.w,0);
+  const r1=m.checked+gap*bp*wOn, r2=m.checked+gap*hp*wOn, r3=m.paper;
+  $("ld_big").innerHTML=`About <b>${rmb(r1)}</b>. This is the value we can stand behind once the core steps are signed.`;
+  $("ld_sub").textContent=`A planning estimate, not a valuation. Today's market valuation is ${rmb(m.checked)}. The plan value of ${rmb(r3)} is the destination.`;
+  const pw=v=>(v/r3*100).toFixed(1)+"%";
+  $("ld_bar").innerHTML=`<i style="width:${pw(m.checked)};background:var(--bar3)"></i><i style="width:${pw(r1-m.checked)};background:var(--bar1)"></i><i style="width:${pw(r2-r1)};background:var(--bar2)"></i><i style="width:${pw(r3-r2)};background:var(--line)"></i>`;
+  $("ld_leg").innerHTML=`<em style="--c:var(--bar3)">Today ${rmb(m.checked)}</em><em style="--c:var(--bar1)">First rung ${rmb(r1)}</em><em style="--c:var(--bar2)">Second rung ${rmb(r2)}</em><em style="--c:var(--line)">Plan value ${rmb(r3)}</em>`;
+  $("ld_rungs").innerHTML=
+   `<div class="rung"><small>Rung 1: Foundation</small><b>${rmb(r1)}</b><p>The core steps are signed: anchors and operators, the delivery team, certified quality, funding.</p></div>`+
+   `<div class="rung"><small>Rung 2: Strengthened</small><b>${rmb(r2)}</b><p>Anchors signed ahead of construction, a branded hotel operator, and part of the offices pre-let or offered as smaller corporate suites (to be tested with the architect).</p></div>`+
+   `<div class="rung"><small>Rung 3: Plan value</small><b>${rmb(r3)}</b><p>Rents and market growth catch up. We track it through signed leases and valuations at completion.</p></div>`;
+  LADDER.forEach((e,i)=>{$("ldv"+i).textContent=on[i]?fmt(gap*bp*e.w/100/1e6):"0";});
+  $("ld_foot").innerHTML=`<tr><td class="l">Total lift to the first rung</td><td></td><td class="num">${fmt(wOn*100)}%</td><td class="num">${fmt(gap*bp*wOn/1e6)}</td><td colspan="3"></td></tr>`;
+}
+function fzDraw(s,m){
+  const C=[["Cautious","cw","rw"],["Expected","cn","rn"],["Strong","cb","rb"]];
+  const R=C.map(c=>{const val=m.paper*s[c[2]]/100,cost=m.gfa*s[c[1]],oth=val*s.oc/100;return{n:c[0],p:s[c[1]],val,cost,oth,sur:val-cost-oth};});
+  const I=window.FZ==null?1:window.FZ, k=R[I];
+  $("fzcases").innerHTML=R.map((r,i)=>`<button type="button" class="fzc${i===I?" on":""}" onclick="window.FZ=${i};render()"><small>${r.n}</small><b>RM${fmt(Math.max(r.sur,0)/1e6)}m</b><small>${r.sur>0?"left to share":"no surplus at these assumptions"}</small></button>`).join("");
+  const sp=Math.max(k.sur,0), t=(k.cost+k.oth+sp)||1, wd=v=>(v/t*100).toFixed(1)+"%";
+  $("fzseg").innerHTML=`<div style="width:${wd(k.cost)};background:var(--line)">RM${fmt(k.cost/1e6)}m</div><div style="width:${wd(k.oth)};background:var(--warn-soft);color:var(--warn)">RM${fmt(k.oth/1e6)}m</div><div style="width:${wd(sp)};background:var(--accent-soft);color:var(--accent)">RM${fmt(sp/1e6)}m</div>`;
+  const be=(k.val-k.oth)/m.gfa;
+  $("fzmsg").innerHTML=k.sur>0?`In the ${k.n} case, about <b>RM${fmt(k.sur/1e6)}m</b> could be left to share. Each 10% of it is about <b>RM${fmt(k.sur/10/1e6)}m</b>.`:`In the ${k.n} case, nothing is left to share at these assumptions. Building cost would need to be below about <b>RM${fmt(Math.max(be,0))} psf</b>.`;
+  const p=+$("fzsh").value; $("fzshout").textContent=p+"% = RM"+fmt(sp*p/100/1e6)+"m";
+  const lo=300,hi=800,x=v=>((Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*100)+"%", a=Math.min(s.cb,s.cw), b=Math.max(s.cb,s.cw);
+  $("fzscale").innerHTML=`<div class="fzband" style="left:${x(a)};width:${(Math.max(lo,Math.min(hi,b))-Math.max(lo,Math.min(hi,a)))/(hi-lo)*100}%"></div><div class="fzmk" style="left:${x(k.p)};background:var(--ink)"></div><span class="fzmkl" style="left:${x(k.p)};top:-24px">assumed RM${fmt(k.p)}</span><div class="fzmk" style="left:${x(be)};background:var(--accent)"></div><span class="fzmkl" style="left:${x(be)};top:40px;color:var(--accent)">surplus runs out at RM${fmt(Math.max(be,0))}</span>`;
+}
+function fzDraw2(s,m){
+  const C=[["Cautious","cw","rw"],["Expected","cn","rn"],["Strong","cb","rb"]];
+  const P=[s.o1,s.o2,s.o3,s.o4,s.o5], L=["Professional fees","Authority and infrastructure charges","Marketing and sales commission","Financing","Contingency"];
+  const R=C.map(c=>{const val=m.paper*s[c[2]]/100,cost=m.gfa*s[c[1]],o=P.map(p=>val*p/100),tot=cost+o.reduce((a,b)=>a+b,0);return{n:c[0],pct:s[c[2]],psf:s[c[1]],val,cost,o,tot,sur:val-tot};});
+  const mm=v=>fmt(v/1e6), ng=v=>v<0?`<span style="color:var(--bad)">${mm(v)}</span>`:mm(v), pc=v=>isFinite(v)?fmt(v,1)+"%":"";
+  const row=(l,f,cls)=>`<tr class="${cls||""}"><td style="text-align:left">${l}</td>${R.map(r=>`<td class="num">${f(r)}</td>`).join("")}</tr>`;
+  const p=+$("fzsh").value;
+  $("fzt").innerHTML=`<thead><tr><th>RM million unless stated</th>${R.map(r=>`<th>${r.n}</th>`).join("")}</tr></thead><tbody>`+
+   row("Plan value",r=>mm(m.paper))+row("Share of plan value achieved",r=>fmt(r.pct)+"%")+row("Gross development value (GDV)",r=>mm(r.val),"grp")+
+   row("Build cost per sq ft of floor area (RM)",r=>fmt(r.psf))+row("Less: construction cost",r=>mm(r.cost))+
+   L.map((l,i)=>row("Less: "+l.toLowerCase()+" ("+fmt(P[i],1)+"% of GDV)",r=>mm(r.o[i]))).join("")+
+   row("Total development cost",r=>mm(r.tot),"grp")+row("Surplus before land",r=>ng(r.sur),"grp")+
+   row("Surplus as % of GDV",r=>pc(r.val?r.sur/r.val*100:NaN))+row("Surplus as % of cost",r=>pc(r.tot?r.sur/r.tot*100:NaN))+
+   row("Landowner's share at "+p+"% of the surplus",r=>mm(Math.max(r.sur,0)*p/100),"grp")+"</tbody>";
+  [["cb",s.cb],["cn",s.cn],["cw",s.cw]].forEach(a=>{$(a[0]+"_v").textContent="RM"+fmt(a[1])+" psf"; $(a[0]+"_r").value=a[1];});
+  $("fzshout").textContent=p+"% of the Expected surplus = RM"+fmt(Math.max(R[1].sur,0)*p/100/1e6)+"m";
+  const k=R[1], be=k.val*(1-s.oc/100)/m.gfa;
+  $("fzmsg").innerHTML=`In the Expected case the surplus before land is about <b>RM${fmt(Math.max(k.sur,0)/1e6)}m</b>, and it runs out only if build cost reaches about <b>RM${fmt(Math.max(be,0))} psf</b>, against RM${fmt(k.psf)} assumed.`;
+}
+function fzDraw3(s,m){
+  const C=[["cw","rw"],["cn","rn"],["cb","rb"]], P=[s.o1,s.o2,s.o3,s.o4,s.o5];
+  const R=C.map(c=>{const val=m.paper*s[c[1]]/100,cost=m.gfa*s[c[0]],o=P.map(p=>val*p/100),tot=cost+o.reduce((a,b)=>a+b,0);return{pct:s[c[1]],psf:s[c[0]],val,cost,o,tot,sur:val-tot};});
+  const mm=v=>fmt(v/1e6), p=+$("fzsh").value;
+  R.forEach((r,j)=>{$("fa"+j).textContent=fmt(r.pct)+"%"; $("fg"+j).textContent=mm(r.val); $("fk"+j).textContent=mm(r.cost); r.o.forEach((x,i)=>{$("fq"+i+"_"+j).textContent=mm(x);}); $("ft"+j).textContent=mm(r.tot); $("fy"+j).textContent=mm(r.o.reduce((a,b)=>a+b,0)); $("fzocp").textContent=fmt(s.o1+s.o2+s.o3+s.o4+s.o5,1)+"%";
+    const e=$("fsu"+j); e.textContent=mm(r.sur); e.style.color=r.sur<0?"var(--bad)":""; $("fpg"+j).textContent=r.val?fmt(r.sur/r.val*100,1)+"%":""; $("fpc"+j).textContent=r.tot?fmt(r.sur/r.tot*100,1)+"%":""; $("lo"+j).textContent=mm(Math.max(r.sur,0)*p/100);});
+  ["cb","cn","cw","rb","rn","rw"].forEach(k=>{$(k+"v").textContent=fmt(s[k]);});
+  [0,1,2].forEach(j=>{$("fpv"+j).textContent=mm(m.paper);}); $("fzpv").textContent=p; $("fzread").innerHTML="<b>How to read this table.</b> Every figure is in RM million (m). The <b>plan value</b> (RM"+mm(m.paper)+" million) is the full value of all homes, shops, offices and the hotel at net selling prices. The <b>GDV</b> (gross development value) is the part of it we count in each case: "+fmt(R[0].pct)+"%, "+fmt(R[1].pct)+"% or "+fmt(R[2].pct)+"% of the plan value. In the Expected case the GDV is RM"+mm(R[1].val)+" million. We then subtract the construction cost and the other costs. What remains has to pay for the land and the developer's return. It is not a profit figure for any one party."; $("fzshout").textContent=p+"% of the Expected surplus = RM"+fmt(Math.max(R[1].sur,0)*p/100/1e6)+"m";
+  const k=R[1], be=k.val*(1-s.oc/100)/m.gfa;
+  $("fzmsg").innerHTML=k.sur>0?`In the Expected case, what is left before land and the developer's return is about <b>RM${fmt(k.sur/1e6)} million</b>, and it runs out only if build cost reaches about <b>RM${fmt(Math.max(be,0))} psf</b>, against RM${fmt(k.psf)} assumed.`:`In the Expected case nothing is left before land and the developer's return at these settings. Build cost would need to be below about <b>RM${fmt(Math.max(be,0))} psf</b>.`;
+}
+function drawPicture2(s,m){
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ground=290;
+  const sc=clamp(m.homesG/2304999,0.4,1.2), h1=200*sc, h2=215*sc;
+  const retH=28+34*clamp(s.ret/300000,0,1.4), offH=70+110*clamp(s.office/800000,0,1.2), hotH=60+60*clamp(s.hotel/112400,0,1.5);
+  const win=`<defs><pattern id="win" width="11" height="13" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="6" height="7" fill="#ffffff" opacity=".55"/></pattern></defs>`;
+  const tw=(x,w,h,fill,op,crown,base)=>{base=base||0; let g=`<rect x="${x}" y="${ground-base-h}" width="${w}" height="${h}" rx="3" fill="${fill}" opacity="${op||1}"/><rect x="${x}" y="${ground-base-h}" width="${w}" height="${h}" rx="3" fill="url(#win)"/>`; if(false&&crown)g+=`<rect x="${x+w*0.2}" y="${ground-h-16}" width="${w*0.6}" height="16" rx="2" fill="${fill}" opacity="${op||1}"/><rect x="${x+w*0.45}" y="${ground-h-34}" width="${w*0.1}" height="18" fill="${fill}" opacity="${op||1}"/>`; return g;};
+  const X=$("al_on").checked?alNow(s,m):null, eg=i=>X?X.rows[i].g:0;
+  const dk=c=>`color-mix(in srgb, var(${c}) 58%, #000)`, cap=(x,w,top,h,c)=>h<1?"":`<rect x="${x}" y="${top-h}" width="${w}" height="${h}" rx="3" fill="${dk(c)}"/><rect x="${x}" y="${top-h}" width="${w}" height="${h}" rx="3" fill="url(#win)" opacity=".6"/>`;
+  const up=(h,i,g,base)=>g>0?Math.max(0,Math.min(h*eg(i)/g,ground-base-h-36)):0, e1=up(h1,0,m.p1G,0), e2=up(h2,1,m.p2G,0), eR=up(retH,2,m.g.ret,Math.max(offH,hotH)), eO=up(offH,3,m.g.office,retH+eR), eH=up(hotH,4,m.g.hotel,retH+eR);
+  const t=(x,y,txt)=>`<text x="${x}" y="${y}" font-size="15" font-weight="600" fill="var(--ink)">${txt}</text>`;
+  let g=win+`<rect x="0" y="${ground}" width="760" height="40" fill="var(--accent-soft)"/>`;
+  [[8,46,90],[60,40,125],[104,34,100],[392,40,110],[436,32,85],[742,18,95]].forEach(b=>{g+=`<rect x="${b[0]}" y="${ground-b[2]}" width="${b[1]}" height="${b[2]}" fill="var(--line)" opacity=".6"/>`;});
+  g+=`<line x1="0" y1="${ground}" x2="760" y2="${ground}" stroke="var(--line)" stroke-width="2"/>`;
+  g+=tw(36,50,h1,"var(--bar1)",1,true)+tw(98,50,h1,"var(--bar1)",1,true)+cap(36,50,ground-h1,e1,"--bar1")+cap(98,50,ground-h1,e1,"--bar1")+t(36,ground+26,"Phase 1");
+  g+=tw(212,50,h2,"var(--bar1)",.85,true)+tw(274,50,h2,"var(--bar1)",.85,true)+tw(336,50,h2,"var(--bar1)",.85,true)+[212,274,336].map(x=>cap(x,50,ground-h2,e2,"--bar1")).join("")+t(212,ground+26,"Phase 2");
+  g+=`<rect x="452" y="${ground-retH}" width="296" height="${retH}" rx="3" fill="var(--bar2)"/><rect x="452" y="${ground-retH}" width="296" height="${retH}" fill="url(#win)" opacity=".5"/>`;
+  g+=cap(452,296,ground-retH,eR,"--bar2")+tw(476,104,offH,"var(--bar4)",1,false,retH+eR)+cap(476,104,ground-retH-eR-offH,eO,"--bar4");
+  g+=tw(612,84,hotH,"var(--bar3)",1,false,retH+eR)+cap(612,84,ground-retH-eR-hotH,eH,"--bar3");
+  g+=t(452,ground+26,"Phase 3");
+  g+=`<text x="462" y="${ground-retH/2+5}" font-size="13" font-weight="500" fill="#fff">Shops</text>`;
+  if(X){const big=X.rows.reduce((a,r,i)=>r.g>X.rows[a].g?i:a,0), c=["--bar1","--bar1","--bar2","--bar4","--bar3"][big];
+    g+=`<rect x="14" y="12" width="14" height="14" rx="3" fill="${dk(c)}"/>`+t(36,24,"Darker = additional land, +"+fmt(X.g)+" sq ft built area");}
+  $("skyline").innerHTML=g;
+  const gu0=grossF(s), sb=(n,gg)=>PV()?rmb(n)+" net":"Net "+rmb(n)+", gross "+rmb(gg);
+  const chip=(c,txt,sub)=>`<div class="chip" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center"><i style="--c:${c}"></i>${txt}</span><small style="color:var(--muted)">${sub}</small></div>`;
+  const xr=i=>X?X.rows[i]:{g:0,n:0,h:0,v:0}, ib=i=>xr(i).g>0?"<br><span style=\"color:var(--accent)\">(including the additional land)</span>":"";
+  const hm=(k,u,g,v)=>chip("var(--bar1)","<b>Phase "+(k+1)+"</b>&nbsp;"+fmt(Math.round(u)+Math.round(xr(k).h))+" homes","Built area "+fmt(g+xr(k).g)+" sq ft<br>"+sb(v+xr(k).v,(v+xr(k).v)*gu0)+ib(k));
+  const cm=(k,c,n,a,v)=>chip("var("+c+")","<b>"+n+"</b>&nbsp;"+fmt(a+xr(k).n)+" sq ft",sb(v+xr(k).v,(v+xr(k).v)*gu0)+ib(k));
+  $("chips").innerHTML=hm(0,m.units1,m.p1G,m.val1)+hm(1,m.units2,m.p2G,m.val2)+cm(2,"--bar2","Shops",s.ret,m.v.ret.p)+cm(3,"--bar4","Offices",s.office,m.v.office.p)+cm(4,"--bar3","Hotel",s.hotel,m.v.hotel.p);
+}
+function summary(s,m,gap,gapP){
+  const SG=$("showgoal").checked, SM=$("showmkt").checked&&$("view").value==="working";
+  return ["Lot 27011 Setiawangsa, indicative",
+   `Plot ratio ${fmt(s.pr,2)}, site ${fmt(s.site)} sq ft, bonus area ${fmt(s.tod)}, total floor area ${fmt(m.gfa)} sq ft`,
+   `Phase 1 homes GFA ${fmt(m.p1G)}, NFA ${fmt(m.p1N)}; Phase 2 homes GFA ${fmt(m.p2G)}, NFA ${fmt(m.p2N)}`,
+   `Phase 3 GFA ${fmt(m.p3G)}, NFA ${fmt(m.p3N)} (retail ${fmt(s.ret)}, hotel ${fmt(s.hotel)}, event hall ${fmt(s.well)}, office ${fmt(s.office)})`,
+   `Homes ${fmt(HT(m))}: Phase 1 at RM${fmt(s.psf1)} psf (${fmt(m.units1)} homes), Phase 2 at RM${fmt(s.psf2)} psf (${fmt(m.units2)} homes), value ${rmb(m.val)}`,
+   (SG?`Main site plan value ${rmb(m.paper)} (${gapP>=0?"+":"-"}${rm(Math.abs(gapP))} vs goal ${rmb(s.goal*1e6)})`:`Main site plan value ${rmb(m.paper)}`),
+   ...(PV()?[]:[`Gross GDV (before ${fmt(s.gross_up)}% rebates and discounts): Phase 1 ${rmb(m.val1*grossF(s))}, Phase 2 ${rmb(m.val2*grossF(s))}, Phase 3 ${rmb(m.commP*grossF(s))}, total ${rmb(m.paper*grossF(s))}`]),
+   ...(SM?[`Market valuation ${rmb(m.checked)}, gap to plan value ${rm(m.paper-m.checked)}`]:[]),
+   "Rule of thumb only, for discussion. Not an offer or a guarantee. Final design, cost, approvals and the market can change these figures."].join("\n");
+}
+
+function drawPicture(s,m){
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), ground=268;
+  const sc=clamp(m.homesG/2304999,0.4,1.2), h1=190*sc, h2=196*sc;
+  const f1=Math.round(43*sc), f2=Math.round(44*sc);
+  const win=`<defs><pattern id="win" width="11" height="13" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="6" height="7" fill="#ffffff" opacity=".55"/></pattern></defs>`;
+  const tower=(x,w,h,fill,op)=>`<rect x="${x}" y="${ground-h}" width="${w}" height="${h}" rx="3" fill="${fill}" opacity="${op||1}"/><rect x="${x}" y="${ground-h}" width="${w}" height="${h}" rx="3" fill="url(#win)"/>`;
+  const t=(x,y,txt,sz,w)=>`<text x="${x}" y="${y}" font-size="${sz||14}" font-weight="${w||600}" fill="var(--ink)">${txt}</text>`;
+  const retH=22+30*clamp(s.ret/300000,0,1.4), hotH=30+50*clamp(s.hotel/112400,0,1.5), offH=30+110*clamp(s.office/800000,0,1.2);
+  let g=win+`<rect x="0" y="${ground}" width="760" height="42" fill="var(--accent-soft)"/><line x1="0" y1="${ground}" x2="760" y2="${ground}" stroke="var(--line)" stroke-width="2"/>`;
+  g+=tower(40,46,h1,"var(--bar1)")+tower(96,46,h1,"var(--bar1)");
+  g+=t(40,ground-h1-10,"Phase 1");
+  g+=tower(236,46,h2,"var(--bar1)",.8)+tower(292,46,h2,"var(--bar1)",.8)+tower(348,46,h2,"var(--bar1)",.8);
+  g+=t(236,ground-h2-10,"Phase 2");
+  g+=`<rect x="470" y="${ground-retH}" width="270" height="${retH}" rx="3" fill="var(--bar2)"/>`;
+  g+=`<rect x="470" y="${ground-retH-hotH}" width="96" height="${hotH}" rx="3" fill="var(--bar3)"/><rect x="470" y="${ground-retH-hotH}" width="96" height="${hotH}" fill="url(#win)"/>`;
+  g+=`<rect x="590" y="${ground-retH-offH}" width="120" height="${offH}" rx="3" fill="var(--bar4)"/><rect x="590" y="${ground-retH-offH}" width="120" height="${offH}" fill="url(#win)"/>`;
+  g+=t(470,Math.min(ground-retH-hotH,ground-retH-offH)-10,"Phase 3");
+  g+=t(480,ground-retH/2+5,"Shops",13,500).replace('fill="var(--ink)"','fill="#fff"');
+  $("skyline").innerHTML=g;
+  const gu0=1+(s.gross_up||0)/100, sb=(n,g)=>"Net "+rmb(n)+", gross "+rmb(g);
+  const chip=(c,txt,sub)=>`<div class="chip" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center"><i style="--c:${c}"></i>${txt}</span><small style="color:var(--muted)">${sub}</small></div>`;
+  $("chips").innerHTML=chip("var(--bar1)","<b>Phase 1</b>&nbsp;"+fmt(m.units1)+" homes",sb(m.val1,m.val1*gu0))+chip("var(--bar1)","<b>Phase 2</b>&nbsp;"+fmt(m.units2)+" homes",sb(m.val2,m.val2*gu0))+
+    chip("var(--bar2)","<b>Shops</b>&nbsp;"+fmt(s.ret)+" sq ft",sb(m.v.ret.p,m.v.ret.p*gu0))+chip("var(--bar3)","<b>Hotel</b>&nbsp;"+fmt(s.hotel)+" sq ft",sb(m.v.hotel.p,m.v.hotel.p))+chip("var(--bar4)","<b>Offices</b>&nbsp;"+fmt(s.office)+" sq ft",sb(m.v.office.p,m.v.office.p));
+
+}
+function setVals(o){Object.keys(o).forEach(k=>{const e=$(k);if(e){e.value=o[k];e.dispatchEvent(new Event("input",{bubbles:true}));}});}
+function loadRev(r){setVals({site:r.site,pr:r.pr,pr_n:r.pr,tod:r.tod,ret:r.ret,ret_n:r.ret,hotel:r.hotel,well:r.well,office:r.office,rsku:r.rsku,rskuN:r.rskuN,eff_p3:r.eff_p3,split:r.split,eff1:r.eff1,eff2:r.eff2});}
+document.addEventListener("input",e=>{
+  const t=e.target.id;
+  if(t==="pr")$("pr_n").value=$("pr").value; else if(t==="pr_n")$("pr").value=$("pr_n").value;
+  if(t==="ret")$("ret_n").value=fmtc($("ret").value); else if(t==="ret_n")$("ret").value=$("ret_n").value.replace(/,/g,"");
+  for(const k of ["psf1","psf2"]){if(t===k)$(k+"_n").value=fmtc($(k).value); else if(t===k+"_n")$(k).value=$(k+"_n").value.replace(/,/g,"");}
+  for(const k of ["p_ret","c_ret","p_off","c_off","p_hot","c_hot","o1","o2","o3","o4","o5","cb","cn","cw","rb","rn","rw"]){if(t===k+"_r")$(k).value=FMTN.includes(k)?fmtc($(k+"_r").value):$(k+"_r").value; else if(t===k)$(k+"_r").value=String($(k).value).replace(/,/g,"");}
+  render();});
+document.addEventListener("change",render);
+function applyLook(){const sv=$("sz").value, aw=window.innerWidth, z=sv==="auto"?(aw>=2560?1.7:aw>=1600?1.4:1):({normal:1,large:1.4,xl:1.7}[sv]||1); document.querySelector(".wrap").style.zoom=z; const l=$("lt").value; if(l==="auto")document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",l);}
+$("sz").addEventListener("change",applyLook); $("lt").addEventListener("change",applyLook); $("sz").insertAdjacentHTML("afterbegin",'<option value="auto">Auto (fits my screen)</option>'); $("sz").value="auto"; applyLook(); window.addEventListener("resize",()=>{if($("sz").value==="auto")applyLook();});
+const FMTN=["al_area","ret_n","psf1_n","psf2_n","p_ret","p_off","p_hot","c_ret","c_off","c_hot"];
+function fmtc(v){v=String(v).replace(/[^0-9.]/g,"");const p=v.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return p.length>1?p[0]+"."+p.slice(1).join(""):p[0];}
+FMTN.forEach(id=>{const e=$(id);e.type="text";e.inputMode="numeric";e.value=fmtc(e.value);});
+document.addEventListener("input",e=>{if(FMTN.includes(e.target.id)){const el=e.target,pos=el.selectionStart,before=el.value.length;el.value=fmtc(el.value);const np=Math.max(0,pos+(el.value.length-before));try{el.setSelectionRange(np,np);}catch(_){}}},true);
+$("dialreset").addEventListener("click",()=>{setVals({office:LATEST.office,hotel:LATEST.hotel,pr:8.48,pr_n:8.48,ret:297600,ret_n:297600,psf1:700,psf1_n:700,psf2:800,psf2_n:800,p_ret:1200,p_ret_r:1200,p_off:1200,p_off_r:1200,p_hot:1200,p_hot_r:1200,c_ret:845,c_ret_r:845,c_off:900,c_off_r:900,c_hot:950,c_hot_r:950});});
+$("fzoctog").addEventListener("click",()=>{const rows=document.querySelectorAll(".fzoc"),show=rows[0].style.display==="none";rows.forEach(r=>r.style.display=show?"":"none");$("fzoctog").textContent=show?"Hide":"Adjust";});
+$("fzreset").addEventListener("click",()=>{setVals({cb:300,cb_r:300,cn:320,cn_r:320,cw:340,cw_r:340,rb:100,rb_r:100,rn:90,rn_r:90,rw:80,rw_r:80,o1:6,o1_r:6,o2:3,o2_r:3,o3:7,o3_r:7,o4:5,o4_r:5,o5:2,o5_r:2,fzsh:25});});
+$("pall").addEventListener("click",()=>{for(let i=0;i<7;i++)$("pe"+i).checked=true;$("pe0").dispatchEvent(new Event("change",{bubbles:true}));});
+$("pnone").addEventListener("click",()=>{for(let i=0;i<7;i++)$("pe"+i).checked=false;$("pe0").dispatchEvent(new Event("change",{bubbles:true}));});
+$("retbtns").addEventListener("click",e=>{const n=e.target.dataset.ret;if(n)setVals({ret:n,ret_n:n});});
+document.addEventListener("input",e=>{if((e.target.id==="ret"||e.target.id==="ret_n")&&Math.abs(+$("office").value-M_OFF)<1){$("office").value=LATEST.office;$("hotel").value=LATEST.hotel;} if(e.target.id==="al_pr")alLinked=false; if(/^al_s\d$/.test(e.target.id))alProp="";},true);
+$("ml_btn").addEventListener("click",()=>{if(mallOn(read()))setVals({office:LATEST.office,hotel:LATEST.hotel,ret:LATEST.ret,ret_n:LATEST.ret});else setVals({ret:MALL,ret_n:MALL,office:M_OFF,hotel:M_HOT});});
+$("al_quick").addEventListener("click",()=>{$("al_on").checked=!$("al_on").checked;render();});
+$("al_same").addEventListener("click",()=>{alLinked=true;render();});
+$("al_presets").addEventListener("click",e=>{const p=AL_SET[e.target.dataset.al];if(!p)return; if(typeof p[1]==="string"){alProp=p[1];render();}else setVals(Object.fromEntries(p[1].map((v,i)=>["al_s"+i,v])));});
+$("reset").addEventListener("click",()=>{setVals({al_area:23000});alLinked=true;alProp="p23";$("al_on").checked=true;render();});
+$("load_latest").addEventListener("click",()=>loadRev(LATEST)); $("load09").addEventListener("click",()=>loadRev(REV09));
+$("reset").addEventListener("click",()=>{
+  loadRev(LATEST); const o={psf1:700,psf1_n:700,psf2:800,psf2_n:800,prem:0,cb:300,cb_r:300,cn:320,cn_r:320,cw:340,cw_r:340,rb:100,rb_r:100,rn:90,rn_r:90,rw:80,rw_r:80,o1:6,o1_r:6,o2:3,o2_r:3,o3:7,o3_r:7,o4:5,o4_r:5,o5:2,o5_r:2,ret_disc:15,fzsh:25,pp_ret:1150,pp_off:1100,pp_hot:1100,p_ret:1200,p_ret_r:1200,c_ret:845,c_ret_r:845,p_off:1200,p_off_r:1200,c_off:900,c_off_r:900,p_hot:1200,p_hot_r:1200,c_hot:950,c_hot_r:950};
+  TYPES.forEach((t,i)=>{o["sz"+i]=t.size;o["sh"+i]=t.share;$("wk"+i).checked=t.wet;});
+  setVals(o);});
+const PWH=1138828272553372; let unlocked=false;
+function h53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
+document.body.insertAdjacentHTML("beforeend",`<div id="pwov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;color:#111;padding:28px 32px;border-radius:12px;width:min(440px,90vw);font:19px system-ui,sans-serif"><b style="font-size:24px">Working view</b><p style="margin:8px 0 14px">Enter the password to continue.</p><input id="pwin" type="password" autocomplete="off" style="width:100%;font-size:22px;padding:10px;box-sizing:border-box;border:1px solid #888;border-radius:8px"><div id="pwerr" style="color:#b00020;min-height:24px;margin:6px 0"></div><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" id="pwcancel">Cancel</button><button type="button" id="pwok">Open</button></div></div></div>`);
+function openPw(){$("pwerr").textContent="";$("pwin").value="";$("pwov").style.display="flex";setTimeout(()=>$("pwin").focus(),50);}
+function closePw(){$("pwov").style.display="none";}
+function tryPw(){if(h53($("pwin").value.trim(),7)===PWH){unlocked=true;closePw();$("view").value="working";render();setVL();}else{$("pwerr").textContent="Wrong password.";$("pwin").select();}}
+$("view").addEventListener("change",()=>{if($("view").value==="working"&&!unlocked){$("view").value="presenter";openPw();}else if($("view").value==="presenter")unlocked=false;});
+$("view").parentElement.style.display="none";
+$("view").parentElement.insertAdjacentHTML("beforebegin",`<span id="vbtn" style="user-select:none;padding:6px 10px;color:var(--muted)">Presenter view</span>`);
+let vc=0,vt=0;
+function setVL(){$("vbtn").textContent=$("view").value==="working"?"Working view (click to lock)":"Presenter view";}
+$("vbtn").addEventListener("click",()=>{if($("view").value==="working"){$("view").value="presenter";unlocked=false;render();setVL();return;}const n=Date.now();vc=(n-vt<2000)?vc+1:1;vt=n;if(vc>=7){vc=0;openPw();}});
+$("pwok").addEventListener("click",tryPw); $("pwcancel").addEventListener("click",closePw); $("pwin").addEventListener("keydown",e=>{if(e.key==="Enter")tryPw(); if(e.key==="Escape")closePw();});
+$("copy").addEventListener("click",async()=>{const b=$("copy");try{await navigator.clipboard.writeText(window._summary);b.textContent="Copied";}catch(e){b.textContent="Copy blocked";}setTimeout(()=>b.textContent="Copy summary",2200);});
+render();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
